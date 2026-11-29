@@ -37,20 +37,20 @@ html.dark {
 
 /* Light Mode Overrides for Crisp Theme Switching */
 html:not(.dark) body {
-    background-color: #f7f6f2 !important;
+    background-color: #f8f7f4 !important;
     color: #1a1a1a !important;
 }
 
 html:not(.dark) .fixed.inset-0.pointer-events-none.bg-\[\#050505\] {
-    background-color: #f7f6f2 !important;
+    background-color: #f8f7f4 !important;
 }
 
 html:not(.dark) #home {
-    background-color: #f7f6f2 !important;
+    background-color: #f8f7f4 !important;
 }
 
 html:not(.dark) #desktop-nav-bar {
-    background-color: rgba(255, 255, 255, 0.85) !important;
+    background-color: rgba(255, 255, 255, 0.88) !important;
     border-color: rgba(0, 0, 0, 0.1) !important;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08) !important;
 }
@@ -76,9 +76,9 @@ html:not(.dark) #theme-button {
 }
 
 html:not(.dark) #theme-button:hover {
-    color: #c5a059 !important;
-    border-color: #c5a059 !important;
-    background-color: rgba(197, 160, 89, 0.1) !important;
+    color: #a37c30 !important;
+    border-color: #a37c30 !important;
+    background-color: rgba(163, 124, 48, 0.1) !important;
 }
 
 html:not(.dark) #nav-toggle {
@@ -108,7 +108,37 @@ html:not(.dark) #qualifications > div > div {
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.05) !important;
 }
 
+html:not(.dark) .projects-master-card h2,
+html:not(.dark) .projects-master-card h3 {
+    color: #111827 !important;
+}
+
+html:not(.dark) .projects-master-card p {
+    color: #4b5563 !important;
+}
+
+html:not(.dark) .projects-master-card .text-gray-400 {
+    color: #4b5563 !important;
+}
+
+html:not(.dark) .projects-master-card .text-gray-300 {
+    color: #374151 !important;
+}
+
+html:not(.dark) .projects-master-card .bg-white\/5 {
+    background-color: rgba(0, 0, 0, 0.05) !important;
+    border-color: rgba(0, 0, 0, 0.1) !important;
+    color: #374151 !important;
+}
+
+html:not(.dark) .projects-master-card .border-white\/10,
+html:not(.dark) .projects-master-card .border-white\/20,
+html:not(.dark) .projects-master-card .border-white\/5 {
+    border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
 html:not(.dark) #qualifications h2,
+html:not(.dark) #qualifications h3,
 html:not(.dark) #qualifications h4 {
     color: #111827 !important;
 }
@@ -139,6 +169,21 @@ html:not(.dark) .card {
     background-color: #ffffff !important;
     border-color: rgba(0, 0, 0, 0.08) !important;
     color: #1f2937 !important;
+}
+
+/* Hero Portrait Gradient Overlays */
+.hero-gradient-overlay-r {
+    background: linear-gradient(to right, #f8f7f4 0%, rgba(248, 247, 244, 0.9) 45%, rgba(248, 247, 244, 0.2) 75%, transparent 100%);
+}
+html.dark .hero-gradient-overlay-r {
+    background: linear-gradient(to right, #050505 0%, rgba(5, 5, 5, 0.88) 45%, rgba(5, 5, 5, 0.2) 75%, transparent 100%);
+}
+
+.hero-gradient-overlay-t {
+    background: linear-gradient(to top, #f8f7f4 0%, transparent 60%, rgba(248, 247, 244, 0.4) 100%);
+}
+html.dark .hero-gradient-overlay-t {
+    background: linear-gradient(to top, #050505 0%, transparent 60%, rgba(5, 5, 5, 0.4) 100%);
 }
 
 /* Global Selection */
@@ -183,13 +228,22 @@ body {
 }
 
 #header.is-scrolled {
-    background-color: rgba(7, 7, 7, 0.88) !important;
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
     padding-top: 0.75rem !important;
     padding-bottom: 0.75rem !important;
+}
+
+html.dark #header.is-scrolled {
+    background-color: rgba(7, 7, 7, 0.88) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+html:not(.dark) #header.is-scrolled {
+    background-color: rgba(248, 247, 244, 0.92) !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06) !important;
 }
 
 .nav-tab.active-link {
@@ -501,18 +555,34 @@ html.dark .card:hover {
     gap: 0.375rem;
     padding: 0.375rem 0.75rem;
     border-radius: 9999px;
-    background-color: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.12);
     font-size: 0.75rem;
     font-weight: 500;
-    color: #d1d5db;
     transition: all 0.2s ease;
 }
 
-.project-repo-btn:hover {
+html.dark .project-repo-btn {
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #d1d5db;
+}
+
+html.dark .project-repo-btn:hover {
     background-color: rgba(255, 255, 255, 0.15);
     color: #ffffff;
     border-color: rgba(212, 247, 66, 0.4);
+    transform: translateY(-1px);
+}
+
+html:not(.dark) .project-repo-btn {
+    background-color: rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    color: #374151;
+}
+
+html:not(.dark) .project-repo-btn:hover {
+    background-color: #000000;
+    color: #ffffff;
+    border-color: #000000;
     transform: translateY(-1px);
 }
 
