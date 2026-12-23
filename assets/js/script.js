@@ -1,37 +1,5 @@
-document.addEventListener("DOMContentLoaded", function() {
-    // If sections are already present in DOM (index.html), initialize immediately
-    if (document.getElementById('home')) {
-        initializePortfolio();
-        return;
-    }
-
-    // Fallback: If using placeholder injection (modular loading)
-    const loadHTML = (filePath, placeholderId) => {
-        return fetch(filePath)
-            .then(response => {
-                if (!response.ok) throw new Error(`Could not load ${filePath}`);
-                return response.text();
-            })
-            .then(data => {
-                const el = document.getElementById(placeholderId);
-                if (el) el.innerHTML = data;
-            })
-            .catch(error => console.warn('Note loading HTML:', error));
-    };
-
-    Promise.all([
-        loadHTML('sections/header.html', 'header-placeholder'),
-        loadHTML('sections/home.html', 'home-placeholder'),
-        loadHTML('sections/about.html', 'about-placeholder'),
-        loadHTML('sections/skills.html', 'skills-placeholder'),
-        loadHTML('sections/services.html', 'services-placeholder'),
-        loadHTML('sections/qualifications.html', 'qualifications-placeholder'),
-        loadHTML('sections/projects.html', 'projects-placeholder'),
-        loadHTML('sections/contact.html', 'contact-placeholder'),
-        loadHTML('sections/footer.html', 'footer-placeholder')
-    ]).then(() => {
-        initializePortfolio();
-    });
+document.addEventListener("DOMContentLoaded", function () {
+    initializePortfolio();
 });
 
 function initializePortfolio() {
@@ -86,11 +54,19 @@ function initializePortfolio() {
     const navToggle = document.getElementById('nav-toggle');
     const navClose = document.getElementById('nav-close');
     const navOverlay = document.getElementById('mobile-menu-overlay');
+    let overlayHideTimer = null;
+    let isMenuOpen = false;
 
     const openMenu = () => {
         if (!navMenu) return;
+        isMenuOpen = true;
+        if (overlayHideTimer) {
+            clearTimeout(overlayHideTimer);
+            overlayHideTimer = null;
+        }
         navMenu.classList.remove('-right-full');
         navMenu.classList.add('right-0');
+        if (navToggle) navToggle.setAttribute('aria-expanded', 'true');
         if (navOverlay) {
             navOverlay.classList.remove('hidden');
             requestAnimationFrame(() => navOverlay.classList.remove('opacity-0'));
@@ -99,12 +75,17 @@ function initializePortfolio() {
     };
 
     const closeMenu = () => {
-        if (!navMenu) return;
+        if (!navMenu || !isMenuOpen) return;
+        isMenuOpen = false;
         navMenu.classList.remove('right-0');
         navMenu.classList.add('-right-full');
+        if (navToggle) navToggle.setAttribute('aria-expanded', 'false');
         if (navOverlay) {
             navOverlay.classList.add('opacity-0');
-            setTimeout(() => navOverlay.classList.add('hidden'), 300);
+            overlayHideTimer = setTimeout(() => {
+                navOverlay.classList.add('hidden');
+                overlayHideTimer = null;
+            }, 300);
         }
         document.body.classList.remove('overflow-hidden');
     };
@@ -116,6 +97,12 @@ function initializePortfolio() {
     const navLinks = document.querySelectorAll('#mobile-menu .nav-link');
     navLinks.forEach(link => {
         link.addEventListener('click', closeMenu);
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && isMenuOpen) {
+            closeMenu();
+        }
     });
 
     /*=============== HIGH-PERFORMANCE UNIFIED SCROLL HANDLER ===============*/
@@ -144,7 +131,6 @@ function initializePortfolio() {
 
     const onScrollTick = () => {
         const scrollY = window.pageYOffset || document.documentElement.scrollTop;
-        const isDark = document.documentElement.classList.contains(darkTheme);
 
         // 1. Header scroll effect (state-checked to prevent layout thrashing)
         const shouldHeaderScroll = scrollY >= 30;
@@ -184,43 +170,31 @@ function initializePortfolio() {
             }
         }
 
-        if (currentId && currentId !== activeNavId) {
+        if (currentId !== activeNavId) {
             activeNavId = currentId;
-            const targetLink = document.querySelector(`.nav-tab[href="#${activeNavId}"]`);
-            if (targetLink) {
-                navPillLinks.forEach(item => {
-                    item.classList.remove('active-link', 'text-black', 'font-semibold');
-                    item.classList.add('text-gray-400');
-                });
-                targetLink.classList.add('active-link', 'text-black', 'font-semibold');
-                targetLink.classList.remove('text-gray-400');
+            navPillLinks.forEach(item => {
+                item.classList.remove('active-link', 'text-black', 'font-semibold');
+                item.classList.add('text-gray-400');
+            });
+            if (activeNavId) {
+                const targetLink = document.querySelector(`.nav-tab[href="#${activeNavId}"]`);
+                if (targetLink) {
+                    targetLink.classList.add('active-link', 'text-black', 'font-semibold');
+                    targetLink.classList.remove('text-gray-400');
+                }
             }
         }
 
         scrollTicking = false;
     };
 
+    onScrollTick();
     window.addEventListener('scroll', () => {
         if (!scrollTicking) {
             requestAnimationFrame(onScrollTick);
             scrollTicking = true;
         }
     }, { passive: true });
-
-    /*=============== PROJECT FILTER ===============*/
-    const filterButtons = document.querySelectorAll('.project-filter');
-    const projectItems = document.querySelectorAll('.project-item');
-    filterButtons.forEach(button => {
-        button.addEventListener('click', () => {
-            filterButtons.forEach(btn => btn.classList.remove('active-filter'));
-            button.classList.add('active-filter');
-            const filterValue = button.getAttribute('data-filter');
-            projectItems.forEach(item => {
-                const category = item.getAttribute('data-category');
-                item.style.display = (filterValue === 'all' || category === filterValue) ? 'block' : 'none';
-            });
-        });
-    });
 
     /*=============== MOBILE VIEW ALL PROJECTS TOGGLE ===============*/
     const viewAllBtn = document.getElementById('view-all-projects-btn');
@@ -254,6 +228,7 @@ function initializePortfolio() {
                     projectsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }
             }
+            updateCachedOffsets();
             if (window.ScrollTrigger) {
                 ScrollTrigger.refresh();
             }
@@ -303,9 +278,7 @@ function initCinematicOpeningIntro() {
 
     // Preload critical homepage images in background
     const criticalAssets = [
-        'images/hero-clean.png',
-        'images/about-me.jpg',
-        'images/contact-clouds.jpg'
+        'assets/images/about-me.jpg'
     ];
     criticalAssets.forEach(src => {
         const img = new Image();
@@ -316,6 +289,13 @@ function initCinematicOpeningIntro() {
     let masterTimeline = null;
     let safetyTimeoutId = null;
 
+    const keyListener = (e) => {
+        if (!isDismissed && (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter')) {
+            if (e.key === ' ') e.preventDefault();
+            dismissSplash(false);
+        }
+    };
+
     // ----------------------------------------------------
     // CLEANUP & REVEAL PORTFOLIO (Curtain Lift)
     // ----------------------------------------------------
@@ -323,6 +303,7 @@ function initCinematicOpeningIntro() {
         if (isDismissed) return;
         isDismissed = true;
 
+        window.removeEventListener('keydown', keyListener);
         if (safetyTimeoutId) clearTimeout(safetyTimeoutId);
         sessionStorage.setItem('deven_intro_seen', 'true');
 
@@ -378,12 +359,6 @@ function initCinematicOpeningIntro() {
         dismissSplash(false);
     });
 
-    const keyListener = (e) => {
-        if (!isDismissed && (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter')) {
-            dismissSplash(false);
-            window.removeEventListener('keydown', keyListener);
-        }
-    };
     window.addEventListener('keydown', keyListener);
 
     // Safety timeout: guarantee portfolio access after 3.8s
@@ -497,17 +472,11 @@ function initGSAPAnimations() {
             { y: -25, opacity: 0 },
             { y: 0, opacity: 1, duration: 0.6, clearProps: "all" }
         )
-        // Studio portrait gentle zoom and opacity settle
-        .fromTo(".hero-portrait-img",
-            { scale: 1.06, opacity: 0.2 },
-            { scale: 1, opacity: 0.75, duration: 0.9, ease: "power2.out", clearProps: "transform" },
-            "-=0.4"
-        )
         // Eyebrow tag
         .fromTo(".hero-eyebrow-tag",
             { opacity: 0, y: -8 },
             { opacity: 1, y: 0, duration: 0.5, ease: "power2.out", clearProps: "all" },
-            "-=0.6"
+            "-=0.35"
         )
         // Supporting role tag
         .fromTo(".hero-supporting-text",
@@ -561,20 +530,6 @@ function initGSAPAnimations() {
         // 3D Parallax Mouse Interactivity on Hero Section
         initHeroMouseParallax();
 
-        // ScrollTrigger Parallax on Portrait
-        if (window.ScrollTrigger && document.querySelector('.hero-portrait-img')) {
-            gsap.to('.hero-portrait-img', {
-                yPercent: 12,
-                ease: 'none',
-                scrollTrigger: {
-                    trigger: '#home',
-                    start: 'top top',
-                    end: 'bottom top',
-                    scrub: 0.5
-                }
-            });
-        }
-
         // ScrollTrigger animations for About section
         initAboutAnimations();
 
@@ -595,27 +550,33 @@ function initGSAPAnimations() {
 /*=============== STATS NUMBER COUNT-UP ===============*/
 function animateStatsCounters() {
     const statElements = document.querySelectorAll('.stat-number');
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     statElements.forEach(el => {
         const target = parseFloat(el.getAttribute('data-target')) || 0;
         const suffix = el.getAttribute('data-suffix') || '';
         const isDecimal = el.getAttribute('data-decimal') === 'true';
         const isK = el.getAttribute('data-format') === 'k';
-        const obj = { val: 0 };
 
+        const formatValue = (val) => {
+            if (isDecimal) return `${val.toFixed(1)}${suffix}`;
+            if (isK) return `${Math.floor(val / 1000)}k${suffix}`;
+            return `${Math.floor(val)}${suffix}`;
+        };
+
+        if (prefersReduced || !window.gsap) {
+            el.textContent = formatValue(target);
+            return;
+        }
+
+        const obj = { val: 0 };
         gsap.to(obj, {
             val: target,
             duration: 1.8,
             ease: "power2.out",
             delay: 0.4,
             onUpdate: () => {
-                if (isDecimal) {
-                    el.textContent = `${obj.val.toFixed(1)}${suffix}`;
-                } else if (isK) {
-                    const formatted = Math.floor(obj.val / 1000);
-                    el.textContent = `${formatted}k${suffix}`;
-                } else {
-                    el.textContent = `${Math.floor(obj.val)}${suffix}`;
-                }
+                el.textContent = formatValue(obj.val);
             }
         });
     });
@@ -624,7 +585,6 @@ function animateStatsCounters() {
 /*=============== 3D MOUSE PARALLAX ===============*/
 function initHeroMouseParallax() {
     const heroSection = document.getElementById('home');
-    const portrait = document.querySelector('.hero-portrait-img');
     const ambientGlow = document.querySelector('.hero-ambient-glow');
     const expCard = document.querySelector('.hero-exp-card');
 
@@ -645,16 +605,6 @@ function initHeroMouseParallax() {
                 if (!heroRect) heroRect = heroSection.getBoundingClientRect();
                 const x = (e.clientX - heroRect.left) / heroRect.width - 0.5;
                 const y = (e.clientY - heroRect.top) / heroRect.height - 0.5;
-
-                if (portrait) {
-                    gsap.to(portrait, {
-                        x: x * 18,
-                        y: y * 12,
-                        duration: 0.9,
-                        ease: "power1.out",
-                        overwrite: "auto"
-                    });
-                }
 
                 if (ambientGlow) {
                     gsap.to(ambientGlow, {
@@ -683,31 +633,10 @@ function initHeroMouseParallax() {
 
     heroSection.addEventListener('mouseleave', () => {
         heroRect = null;
-        if (portrait) gsap.to(portrait, { x: 0, y: 0, duration: 1.2, ease: "power2.out", overwrite: "auto" });
         if (ambientGlow) gsap.to(ambientGlow, { x: 0, y: 0, duration: 1.2, ease: "power2.out", overwrite: "auto" });
         if (expCard) gsap.to(expCard, { x: 0, y: 0, duration: 1.2, ease: "power2.out", overwrite: "auto" });
     }, { passive: true });
 }
-
-/*=============== REUSABLE CINEMATIC ANIMATION UTILITIES ===============*/
-window.cinematicUtils = {
-    revealTextWords: (selector, options = {}) => {
-        if (!window.gsap) return;
-        const targets = typeof selector === 'string' ? document.querySelectorAll(selector) : selector;
-        return gsap.fromTo(targets, 
-            { y: options.y || 45, opacity: 0 },
-            { y: 0, opacity: 1, duration: options.duration || 0.8, stagger: options.stagger || 0.08, ease: "power3.out", clearProps: "all" }
-        );
-    },
-    revealFadeUp: (selector, options = {}) => {
-        if (!window.gsap) return;
-        const targets = typeof selector === 'string' ? document.querySelectorAll(selector) : selector;
-        return gsap.fromTo(targets,
-            { y: options.y || 30, opacity: 0 },
-            { y: 0, opacity: 1, duration: options.duration || 0.7, stagger: options.stagger || 0.1, ease: "power2.out", clearProps: "all" }
-        );
-    }
-};
 
 /*=============== ABOUT SECTION ANIMATIONS ===============*/
 function initAboutAnimations() {
@@ -743,29 +672,6 @@ function initAboutAnimations() {
             ease: "power2.out",
             clearProps: "all"
         });
-
-        // 120% counter count-up
-        const counter = document.querySelector('.about-counter');
-        if (counter) {
-            ScrollTrigger.create({
-                trigger: counter,
-                start: "top 85%",
-                once: true,
-                onEnter: () => {
-                    const target = parseFloat(counter.getAttribute('data-target')) || 120;
-                    const suffix = counter.getAttribute('data-suffix') || '%';
-                    const obj = { val: 0 };
-                    gsap.to(obj, {
-                        val: target,
-                        duration: 1.8,
-                        ease: "power2.out",
-                        onUpdate: () => {
-                            counter.textContent = `${Math.floor(obj.val)}${suffix}`;
-                        }
-                    });
-                }
-            });
-        }
     } catch (e) {
         console.warn("About GSAP Error:", e);
     }
@@ -873,13 +779,28 @@ function initContactInteractions() {
 
     if (!ctaView || !formView) return;
 
+    let transitionTimer = null;
+    let innerTimer = null;
+    const clearTransitionTimers = () => {
+        if (transitionTimer) {
+            clearTimeout(transitionTimer);
+            transitionTimer = null;
+        }
+        if (innerTimer) {
+            clearTimeout(innerTimer);
+            innerTimer = null;
+        }
+    };
+
     const showForm = () => {
+        clearTransitionTimers();
+        if (feedback) feedback.classList.add('hidden');
         ctaView.style.opacity = '0';
         ctaView.style.transform = 'scale(0.96)';
-        setTimeout(() => {
+        transitionTimer = setTimeout(() => {
             ctaView.classList.add('hidden');
             formView.classList.remove('hidden');
-            setTimeout(() => {
+            innerTimer = setTimeout(() => {
                 formView.classList.remove('opacity-0', 'scale-95');
                 formView.classList.add('opacity-100', 'scale-100');
                 if (nameInput) nameInput.focus();
@@ -888,12 +809,14 @@ function initContactInteractions() {
     };
 
     const hideForm = () => {
+        clearTransitionTimers();
         formView.classList.remove('opacity-100', 'scale-100');
         formView.classList.add('opacity-0', 'scale-95');
-        setTimeout(() => {
+        transitionTimer = setTimeout(() => {
             formView.classList.add('hidden');
             ctaView.classList.remove('hidden');
-            setTimeout(() => {
+            if (feedback) feedback.classList.add('hidden');
+            innerTimer = setTimeout(() => {
                 ctaView.style.opacity = '1';
                 ctaView.style.transform = 'scale(1)';
             }, 30);

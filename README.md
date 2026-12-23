@@ -1,19 +1,43 @@
-# Deven Rajput - Portfolio
+# Deven Rajput — Portfolio
 
-A modern, high-performance personal portfolio website built with HTML5, Tailwind CSS, and GSAP (GreenSock Animation Platform).
+Personal portfolio website for **Deven Rajput** (Full Stack App & Web Developer), built with HTML5, Tailwind CSS, GSAP, and vanilla JavaScript.
 
-## ✨ Features
-- **Modern Dribbble-inspired UI**: Minimalist luxury dark-card hero layout framed within a clean light container.
-- **GSAP Animations**:
-  - Smooth timeline entrance transitions for header, hero card, headline typography, and badges.
-  - Interactive 3D mouse parallax on the hero section.
-  - Dynamic count-up animations for key statistics (10+ Years, 2k+ Clients, 140+ Countries).
-  - Floating idle physics for tech stack experience badge.
-- **Responsive Layout**: Designed for seamless viewing across ultra-wide monitors, laptops, tablets, and mobile devices.
-- **Dark/Light Mode**: Built-in theme switcher with persistent local storage.
+## Project Structure
 
-## 🚀 Technologies
-- **HTML5 & CSS3**
-- **Tailwind CSS**
-- **GSAP (GreenSock Animation Platform)** with ScrollTrigger
-- **Lucide Icons**
+```text
+portfolio/
+├── index.html                  # Main portfolio page
+├── README.md
+└── assets/
+    ├── css/
+    │   └── style.css           # Custom styles, theming overrides & splash screen
+    ├── js/
+    │   └── script.js           # Navigation, scroll-spy, GSAP animations & contact form
+    └── images/
+        ├── about-me.jpg
+        ├── hero-clean.png
+        ├── logo.png
+        ├── profile.jpg
+        └── projects/           # Project preview thumbnails
+            ├── chat-webapp.png
+            ├── finey-mobile.png
+            ├── medlookup.png
+            ├── skippr.png
+            ├── story-buddy.png
+            └── website-builder.png
+```
+
+## Features
+
+- **Cinematic Intro Splash**: Progress-animated opening curtain with skip support (`click`, `Enter`, `Space`, `Escape`) and `prefers-reduced-motion` support.
+- **GSAP Animations**: Timeline entrance transitions, 3D mouse parallax on the hero section, animated stats counters, and ScrollTrigger section reveals.
+- **Theme Switcher**: Dark and light mode toggle persisted in `localStorage`.
+- **Responsive Design**: Adaptive layout with mobile drawer navigation and expandable project list.
+- **Interactive Contact Form**: FormSubmit integration with `mailto:` fallback and honeypot spam protection.
+
+## Technologies
+
+- HTML5 & CSS3
+- Tailwind CSS
+- GSAP & ScrollTrigger
+- Lucide Icons
