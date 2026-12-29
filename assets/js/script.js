@@ -238,6 +238,9 @@ function initializePortfolio() {
     /*=============== CONTACT SECTION INTERACTION ===============*/
     initContactInteractions();
 
+    /*=============== ATMOSPHERIC SNOWFALL (GSAP TICKER) ===============*/
+    initSnowfallEffect();
+
     /*=============== CINEMATIC SPLASH SCREEN ===============*/
     initCinematicOpeningIntro();
 }
@@ -781,6 +784,7 @@ function initContactInteractions() {
 
     let transitionTimer = null;
     let innerTimer = null;
+    let isFormOpen = !formView.classList.contains('hidden');
     const clearTransitionTimers = () => {
         if (transitionTimer) {
             clearTimeout(transitionTimer);
@@ -793,6 +797,8 @@ function initContactInteractions() {
     };
 
     const showForm = () => {
+        if (isFormOpen) return;
+        isFormOpen = true;
         clearTransitionTimers();
         if (feedback) feedback.classList.add('hidden');
         ctaView.style.opacity = '0';
@@ -809,6 +815,8 @@ function initContactInteractions() {
     };
 
     const hideForm = () => {
+        if (!isFormOpen) return;
+        isFormOpen = false;
         clearTransitionTimers();
         formView.classList.remove('opacity-100', 'scale-100');
         formView.classList.add('opacity-0', 'scale-95');
@@ -956,6 +964,216 @@ function initContactInteractions() {
             }
         });
     }
+}
+
+/*=============== ATMOSPHERIC SNOWFALL (GSAP TICKER) ===============*/
+function initSnowfallEffect() {
+    const canvas = document.getElementById('snowfall-canvas');
+    if (!canvas || !canvas.getContext) return;
+
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+        canvas.style.display = 'none';
+        return;
+    }
+
+    const ctx = canvas.getContext('2d');
+    let width = 0;
+    let height = 0;
+    let flakes = [];
+    let time = 0;
+    let isRunning = false;
+    let rafFallbackId = null;
+
+    const getTargetCount = () => {
+        if (window.innerWidth < 640) return 38;
+        if (window.innerWidth < 1024) return 55;
+        return 78;
+    };
+
+    const createFlake = (scatterY = false) => {
+        const layer = Math.random();
+        // 0 = distant faint, 1 = close crisp with gentle glow
+        const radius = layer < 0.55
+            ? 0.9 + Math.random() * 1.1
+            : layer < 0.88
+                ? 1.7 + Math.random() * 1.2
+                : 2.6 + Math.random() * 1.2;
+
+        return {
+            x: Math.random() * width,
+            y: scatterY ? Math.random() * height : -radius - Math.random() * 40,
+            radius,
+            speedY: 0.35 + radius * 0.36 + Math.random() * 0.25,
+            swayAmp: 0.22 + Math.random() * 0.55,
+            swaySpeed: 0.45 + Math.random() * 0.75,
+            swayOffset: Math.random() * Math.PI * 2,
+            driftX: (Math.random() - 0.5) * 0.22,
+            alpha: 0.18 + Math.random() * 0.42,
+            isGold: Math.random() < 0.16
+        };
+    };
+
+    const syncFlakeCount = (scatterNew) => {
+        const target = getTargetCount();
+        while (flakes.length < target) {
+            flakes.push(createFlake(scatterNew));
+        }
+        if (flakes.length > target) {
+            flakes.length = target;
+        }
+    };
+
+    // Pre-render soft radial glow sprites once so the animation loop never allocates gradients
+    const createGlowSprite = (rgb) => {
+        const size = 64;
+        const sprite = document.createElement('canvas');
+        sprite.width = size;
+        sprite.height = size;
+        const sCtx = sprite.getContext('2d');
+        const half = size / 2;
+        const grad = sCtx.createRadialGradient(half, half, 0, half, half, half);
+        grad.addColorStop(0, `rgba(${rgb}, 1)`);
+        grad.addColorStop(1, `rgba(${rgb}, 0)`);
+        sCtx.fillStyle = grad;
+        sCtx.fillRect(0, 0, size, size);
+        return sprite;
+    };
+
+    const glowSprites = {
+        darkGold: createGlowSprite('223, 186, 115'),
+        darkWhite: createGlowSprite('255, 255, 255'),
+        lightGold: createGlowSprite('163, 124, 48'),
+        lightSlate: createGlowSprite('120, 130, 145')
+    };
+
+    const resize = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        syncFlakeCount(true);
+        for (let i = 0; i < flakes.length; i++) {
+            const f = flakes[i];
+            if (f.x > width) f.x = Math.random() * width;
+            if (f.y > height) f.y = Math.random() * height;
+        }
+    };
+
+    const step = (deltaRatio = 1) => {
+        const dt = Math.min(deltaRatio, 3);
+        time += 0.016 * dt;
+
+        ctx.clearRect(0, 0, width, height);
+        const isDark = document.documentElement.classList.contains('dark');
+
+        for (let i = 0; i < flakes.length; i++) {
+            const f = flakes[i];
+            f.y += f.speedY * dt;
+            f.x += (Math.sin(time * f.swaySpeed + f.swayOffset) * f.swayAmp + f.driftX) * dt;
+
+            if (f.y - f.radius > height + 8) {
+                Object.assign(f, createFlake(false));
+            } else if (f.x > width + 12) {
+                f.x = -10;
+            } else if (f.x < -12) {
+                f.x = width + 10;
+            }
+
+            let rgb;
+            let alpha;
+            let sprite;
+            if (isDark) {
+                if (f.isGold) {
+                    rgb = '223, 186, 115';
+                    alpha = f.alpha * 0.92;
+                    sprite = glowSprites.darkGold;
+                } else {
+                    rgb = '255, 255, 255';
+                    alpha = f.alpha;
+                    sprite = glowSprites.darkWhite;
+                }
+            } else {
+                if (f.isGold) {
+                    rgb = '163, 124, 48';
+                    alpha = f.alpha * 0.72;
+                    sprite = glowSprites.lightGold;
+                } else {
+                    rgb = '120, 130, 145';
+                    alpha = f.alpha * 0.62;
+                    sprite = glowSprites.lightSlate;
+                }
+            }
+
+            if (f.radius >= 2.6) {
+                const drawRadius = f.radius * 2.1;
+                ctx.globalAlpha = alpha;
+                ctx.drawImage(sprite, f.x - drawRadius, f.y - drawRadius, drawRadius * 2, drawRadius * 2);
+                ctx.globalAlpha = 1;
+            } else {
+                ctx.beginPath();
+                ctx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
+                ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+    };
+
+    const tickWithGSAP = () => {
+        if (!isRunning) return;
+        step(gsap.ticker.deltaRatio(60));
+    };
+
+    const tickFallback = () => {
+        if (!isRunning) return;
+        step(1);
+        rafFallbackId = requestAnimationFrame(tickFallback);
+    };
+
+    const start = () => {
+        if (isRunning) return;
+        isRunning = true;
+        if (window.gsap && gsap.ticker) {
+            gsap.ticker.add(tickWithGSAP);
+        } else {
+            rafFallbackId = requestAnimationFrame(tickFallback);
+        }
+    };
+
+    const stop = () => {
+        if (!isRunning) return;
+        isRunning = false;
+        if (window.gsap && gsap.ticker) {
+            gsap.ticker.remove(tickWithGSAP);
+        }
+        if (rafFallbackId !== null) {
+            cancelAnimationFrame(rafFallbackId);
+            rafFallbackId = null;
+        }
+    };
+
+    resize();
+    start();
+
+    let resizeRafId = null;
+    window.addEventListener('resize', () => {
+        if (resizeRafId !== null) return;
+        resizeRafId = requestAnimationFrame(() => {
+            resizeRafId = null;
+            resize();
+        });
+    }, { passive: true });
+
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+            stop();
+        } else {
+            start();
+        }
+    });
 }
 
 // Refresh ScrollTrigger when images load

@@ -41,14 +41,6 @@ html:not(.dark) body {
     color: #1a1a1a !important;
 }
 
-html:not(.dark) .fixed.inset-0.pointer-events-none.bg-\[\#050505\] {
-    background-color: #f8f7f4 !important;
-}
-
-html:not(.dark) #home {
-    background-color: #f8f7f4 !important;
-}
-
 html:not(.dark) #desktop-nav-bar {
     background-color: rgba(255, 255, 255, 0.88) !important;
     border-color: rgba(0, 0, 0, 0.1) !important;
@@ -231,7 +223,7 @@ html:not(.dark) #header.is-scrolled {
 }
 
 .nav-tab.active-link {
-    background-color: #c5a059 !important;
+    background-color: var(--gold-primary) !important;
     color: #000000 !important;
     font-weight: 600 !important;
     box-shadow: 0 0 20px rgba(197, 160, 89, 0.35) !important;
@@ -375,13 +367,6 @@ html.dark .section-title {
     color: var(--subtitle-color);
 }
 
-/* Nav Link Pills */
-.nav-tab.active-link {
-    background-color: var(--lime-primary) !important;
-    color: #000000 !important;
-    font-weight: 600;
-}
-
 /* Cards & UI Elements */
 .card {
     background-color: var(--card-bg-color);
@@ -394,12 +379,12 @@ html.dark .section-title {
 }
 
 .card:hover {
-    border-color: rgba(212, 247, 66, 0.4);
+    border-color: rgba(197, 160, 89, 0.4);
     box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.08);
 }
 
 html.dark .card:hover {
-    box-shadow: 0 10px 30px -10px rgba(212, 247, 66, 0.05);
+    box-shadow: 0 10px 30px -10px rgba(197, 160, 89, 0.08);
 }
 
 /* Progress Bar */
@@ -663,7 +648,7 @@ html.dark .project-repo-btn {
 html.dark .project-repo-btn:hover {
     background-color: rgba(255, 255, 255, 0.15);
     color: #ffffff;
-    border-color: rgba(212, 247, 66, 0.4);
+    border-color: rgba(197, 160, 89, 0.4);
     transform: translateY(-1px);
 }
 
@@ -1005,11 +990,27 @@ html:not(.dark) .project-repo-btn:hover {
     }
 }
 
+/* ========================================================
+   SUBTLE ATMOSPHERIC SNOWFALL OVERLAY
+   ======================================================== */
+.snowfall-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    user-select: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto !important;
     }
     .splash-ambient-glow {
         animation: none !important;
+    }
+    .snowfall-canvas {
+        display: none !important;
     }
 }
