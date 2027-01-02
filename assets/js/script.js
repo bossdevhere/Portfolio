@@ -456,7 +456,7 @@ function initContactInteractions() {
 
             if (!name || !email || !message) {
                 if (feedback) {
-                    feedback.className = 'p-4 border border-[#A63A2B]/40 dark:border-[#DF6B52]/40 bg-[#A63A2B]/10 text-[#A63A2B] dark:text-[#DF6B52] text-sm rounded-sm';
+                    feedback.className = 'p-4 border border-[#A63A2B]/40 dark:border-[#DF6B52]/40 bg-[#A63A2B]/10 text-[#A63A2B] dark:text-[#DF6B52] text-sm rounded-md';
                     feedback.textContent = 'Please complete all fields before sending.';
                     feedback.classList.remove('hidden');
                 }
@@ -501,7 +501,7 @@ function initContactInteractions() {
 
                 if (response.ok && (data.success === 'true' || data.success === true)) {
                     if (feedback) {
-                        feedback.className = 'p-4 border border-emerald-700/30 dark:border-emerald-400/30 bg-emerald-700/10 text-emerald-800 dark:text-emerald-300 text-sm rounded-sm leading-relaxed';
+                        feedback.className = 'p-4 border border-emerald-700/30 dark:border-emerald-400/30 bg-emerald-700/10 text-emerald-800 dark:text-emerald-300 text-sm rounded-md leading-relaxed';
                         feedback.innerHTML = `Thank you, <strong>${escapeHTML(name)}</strong>. Your message has been sent to <a href="mailto:devenrajput30209@gmail.com" class="underline font-medium">devenrajput30209@gmail.com</a>.`;
                         feedback.classList.remove('hidden');
                     }
@@ -509,7 +509,7 @@ function initContactInteractions() {
                     form.reset();
                 } else if (data.message && data.message.includes('Activation')) {
                     if (feedback) {
-                        feedback.className = 'p-4 border border-emerald-700/30 dark:border-emerald-400/30 bg-emerald-700/10 text-emerald-800 dark:text-emerald-300 text-sm rounded-sm leading-relaxed';
+                        feedback.className = 'p-4 border border-emerald-700/30 dark:border-emerald-400/30 bg-emerald-700/10 text-emerald-800 dark:text-emerald-300 text-sm rounded-md leading-relaxed';
                         feedback.innerHTML = `Message received. FormSubmit sent a one-time activation link to <a href="mailto:devenrajput30209@gmail.com" class="underline font-medium">devenrajput30209@gmail.com</a>. Opening your email client as backup.`;
                         feedback.classList.remove('hidden');
                     }
@@ -522,7 +522,7 @@ function initContactInteractions() {
             } catch (err) {
                 console.warn('Form submission fallback:', err);
                 if (feedback) {
-                    feedback.className = 'p-4 border border-[#171513]/20 dark:border-[#F2EEE7]/20 bg-[#171513]/5 dark:bg-[#F2EEE7]/5 text-[#171513] dark:text-[#F2EEE7] text-sm rounded-sm leading-relaxed';
+                    feedback.className = 'p-4 border border-[#171513]/20 dark:border-[#F2EEE7]/20 bg-[#171513]/5 dark:bg-[#F2EEE7]/5 text-[#171513] dark:text-[#F2EEE7] text-sm rounded-md leading-relaxed';
                     feedback.innerHTML = `Opening your email client to send directly to <a href="mailto:devenrajput30209@gmail.com" class="underline font-medium">devenrajput30209@gmail.com</a>.`;
                     feedback.classList.remove('hidden');
                 }

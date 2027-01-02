@@ -192,6 +192,274 @@ html.dark ::selection {
     color: #F2EEE7;
 }
 
+/* ========================================================
+   ANIMATED STUDIO ROOM (CONTACT SECTION)
+   ======================================================== */
+:root {
+    --room-wall: #EFECE5;
+    --room-trim: #E0D9CC;
+    --room-floor: #D5C8B5;
+    --room-rug: #CBBBA4;
+    --room-outline: #2B2521;
+    --room-wood: #B88B5F;
+    --room-wood-dark: #8D6540;
+    --room-door: #C69C72;
+    --room-hall: #F6DFB5;
+    --room-knob: #E5B96F;
+    --room-sky: #CFE0EC;
+    --room-celestial: #F6D27C;
+    --room-star: transparent;
+    --room-accent: #A63A2B;
+    --room-shirt-dark: #7E291D;
+    --room-skin: #DCAA82;
+    --room-pants: #31343A;
+    --room-shoe: #1C1A19;
+    --room-lamp: #E5AE58;
+    --room-glow: #7EB6D6;
+    --room-mug: #F6F2EA;
+    --room-wall-art: #E5DFD3;
+}
+
+html.dark {
+    --room-wall: #211E1B;
+    --room-trim: #181614;
+    --room-floor: #151311;
+    --room-rug: #2A2420;
+    --room-outline: #E8E1D6;
+    --room-wood: #6B4D35;
+    --room-wood-dark: #4A3423;
+    --room-door: #4C382A;
+    --room-hall: #E0A763;
+    --room-knob: #E2B86A;
+    --room-sky: #1A2332;
+    --room-celestial: #F2E2B8;
+    --room-star: #F2E2B8;
+    --room-accent: #DF6B52;
+    --room-shirt-dark: #9D422E;
+    --room-skin: #D39B72;
+    --room-pants: #2B2F38;
+    --room-shoe: #141312;
+    --room-lamp: #E8B15E;
+    --room-glow: #8BC4E6;
+    --room-mug: #D8CFC2;
+    --room-wall-art: #2E2925;
+}
+
+.studio-svg {
+    --loop: 14s;
+}
+
+/* Door swings open around left edge (local origin 0,0) */
+.anim-door {
+    transform-origin: 0px 0px;
+    animation: room-door-cycle var(--loop) ease-in-out infinite;
+}
+
+.anim-hall-spill {
+    opacity: 0;
+    animation: room-hall-cycle var(--loop) ease-in-out infinite;
+}
+
+/* Boy walks from door (x=-150) to chair (x=0), sits, works, stands, leaves */
+.anim-boy-walk {
+    animation: room-boy-walk var(--loop) ease-in-out infinite;
+}
+
+.anim-boy-flip {
+    transform-origin: 0px 0px;
+    animation: room-boy-flip var(--loop) steps(1, end) infinite;
+}
+
+.anim-boy-torso {
+    animation: room-boy-torso var(--loop) ease-in-out infinite;
+}
+
+/* Walking vs seated legs */
+.anim-legs-stand {
+    animation: room-legs-stand-vis var(--loop) steps(1, end) infinite;
+}
+
+.anim-legs-sit {
+    opacity: 0;
+    animation: room-legs-sit-vis var(--loop) steps(1, end) infinite;
+}
+
+.anim-leg-a {
+    transform-origin: 0px 0px;
+    animation: room-leg-a var(--loop) ease-in-out infinite;
+}
+
+.anim-leg-b {
+    transform-origin: 0px 0px;
+    animation: room-leg-b var(--loop) ease-in-out infinite;
+}
+
+/* Arms swing gently while walking and type while working */
+.anim-arm-front {
+    transform-origin: 0px 0px;
+    animation: room-arm-front var(--loop) ease-in-out infinite;
+}
+
+.anim-arm-back {
+    transform-origin: 0px 0px;
+    animation: room-arm-back var(--loop) ease-in-out infinite;
+}
+
+/* Laptop glow & focus dots while seated */
+.anim-laptop-glow {
+    opacity: 0;
+    animation: room-laptop-glow var(--loop) ease-in-out infinite;
+}
+
+.anim-focus-dots {
+    opacity: 0;
+    animation: room-focus-dots var(--loop) ease-in-out infinite;
+}
+
+/* Gentle continuous coffee steam */
+.anim-steam {
+    animation: room-steam 3.2s ease-in-out infinite;
+}
+.anim-steam-2 {
+    animation-delay: 1.4s;
+}
+
+@keyframes room-door-cycle {
+    0%, 4%    { transform: scaleX(1); }
+    10%, 24%  { transform: scaleX(0.16); }
+    29%, 71%  { transform: scaleX(1); }
+    76%, 90%  { transform: scaleX(0.16); }
+    95%, 100% { transform: scaleX(1); }
+}
+
+@keyframes room-hall-cycle {
+    0%, 4%    { opacity: 0; }
+    10%, 24%  { opacity: 1; }
+    29%, 71%  { opacity: 0; }
+    76%, 90%  { opacity: 1; }
+    95%, 100% { opacity: 0; }
+}
+
+@keyframes room-boy-walk {
+    0%, 10%   { transform: translateX(-142px); opacity: 0; }
+    11.5%     { transform: translateX(-132px); opacity: 1; }
+    24%       { transform: translateX(0px); opacity: 1; }
+    76%       { transform: translateX(0px); opacity: 1; }
+    88.5%     { transform: translateX(-132px); opacity: 1; }
+    90%, 100% { transform: translateX(-142px); opacity: 0; }
+}
+
+@keyframes room-boy-flip {
+    0%   { transform: scaleX(1); }
+    75%  { transform: scaleX(-1); }
+    100% { transform: scaleX(1); }
+}
+
+@keyframes room-boy-torso {
+    0%, 27%   { transform: translateY(-2px); }
+    31%       { transform: translateY(1px); }
+    36%, 40%  { transform: translateY(2px); }
+    41%, 45%  { transform: translateY(1px); }
+    46%, 50%  { transform: translateY(2px); }
+    51%, 55%  { transform: translateY(1px); }
+    56%, 60%  { transform: translateY(2px); }
+    61%, 66%  { transform: translateY(1px); }
+    71%, 100% { transform: translateY(-2px); }
+}
+
+@keyframes room-legs-stand-vis {
+    0%   { opacity: 1; }
+    29%  { opacity: 0; }
+    70%  { opacity: 1; }
+    100% { opacity: 1; }
+}
+
+@keyframes room-legs-sit-vis {
+    0%   { opacity: 0; }
+    29%  { opacity: 1; }
+    70%  { opacity: 0; }
+    100% { opacity: 0; }
+}
+
+@keyframes room-leg-a {
+    0%, 10%   { transform: rotate(0deg); }
+    13%       { transform: rotate(18deg); }
+    16%       { transform: rotate(-16deg); }
+    19%       { transform: rotate(18deg); }
+    22%       { transform: rotate(-14deg); }
+    24%, 76%  { transform: rotate(0deg); }
+    79%       { transform: rotate(18deg); }
+    82%       { transform: rotate(-16deg); }
+    85%       { transform: rotate(18deg); }
+    88%       { transform: rotate(-14deg); }
+    91%, 100% { transform: rotate(0deg); }
+}
+
+@keyframes room-leg-b {
+    0%, 10%   { transform: rotate(0deg); }
+    13%       { transform: rotate(-18deg); }
+    16%       { transform: rotate(16deg); }
+    19%       { transform: rotate(-18deg); }
+    22%       { transform: rotate(14deg); }
+    24%, 76%  { transform: rotate(0deg); }
+    79%       { transform: rotate(-18deg); }
+    82%       { transform: rotate(16deg); }
+    85%       { transform: rotate(-18deg); }
+    88%       { transform: rotate(14deg); }
+    91%, 100% { transform: rotate(0deg); }
+}
+
+@keyframes room-arm-front {
+    0%, 24%   { transform: rotate(56deg); }
+    31%       { transform: rotate(0deg); }
+    34%       { transform: rotate(-3deg); }
+    37%       { transform: rotate(2deg); }
+    40%       { transform: rotate(-3deg); }
+    43%       { transform: rotate(2deg); }
+    46%       { transform: rotate(-3deg); }
+    49%       { transform: rotate(2deg); }
+    52%       { transform: rotate(-3deg); }
+    55%       { transform: rotate(2deg); }
+    58%       { transform: rotate(-3deg); }
+    61%       { transform: rotate(2deg); }
+    64%       { transform: rotate(-3deg); }
+    68%       { transform: rotate(0deg); }
+    74%, 100% { transform: rotate(56deg); }
+}
+
+@keyframes room-arm-back {
+    0%, 24%   { transform: rotate(32deg); }
+    31%       { transform: rotate(0deg); }
+    35%       { transform: rotate(3deg); }
+    38%       { transform: rotate(-3deg); }
+    42%       { transform: rotate(3deg); }
+    46%       { transform: rotate(-3deg); }
+    50%       { transform: rotate(3deg); }
+    54%       { transform: rotate(-3deg); }
+    58%       { transform: rotate(3deg); }
+    62%       { transform: rotate(-3deg); }
+    68%       { transform: rotate(0deg); }
+    74%, 100% { transform: rotate(32deg); }
+}
+
+@keyframes room-laptop-glow {
+    0%, 30%   { opacity: 0; }
+    34%, 66%  { opacity: 1; }
+    70%, 100% { opacity: 0; }
+}
+
+@keyframes room-focus-dots {
+    0%, 34%   { opacity: 0; transform: translateY(4px); }
+    40%, 62%  { opacity: 0.78; transform: translateY(-2px); }
+    68%, 100% { opacity: 0; transform: translateY(-8px); }
+}
+
+@keyframes room-steam {
+    0%   { opacity: 0; transform: translateY(3px); }
+    35%  { opacity: 0.45; }
+    100% { opacity: 0; transform: translateY(-8px); }
+}
+
 /* Mobile Tap Optimization & Visibility Safety */
 @media (max-width: 767px) {
     a, button {
@@ -207,5 +475,23 @@ html.dark ::selection {
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto !important;
+    }
+
+    .studio-svg * {
+        animation: none !important;
+    }
+
+    .anim-boy-walk {
+        transform: translateX(0px);
+        opacity: 1;
+    }
+    .anim-legs-stand {
+        opacity: 0;
+    }
+    .anim-legs-sit {
+        opacity: 1;
+    }
+    .anim-laptop-glow {
+        opacity: 1;
     }
 }
