@@ -579,6 +579,7 @@ function initSnowfallEffect() {
             x: Math.random() * width,
             y: scatterY ? Math.random() * height : -radius - Math.random() * 40,
             radius,
+            depthFactor: 0.45 + (radius / 3.7) * 0.75,
             speedY: 0.32 + radius * 0.32 + Math.random() * 0.22,
             swayAmp: 0.2 + Math.random() * 0.5,
             swaySpeed: 0.42 + Math.random() * 0.68,
@@ -588,6 +589,41 @@ function initSnowfallEffect() {
             isAccent: Math.random() < 0.14
         };
     };
+
+    // Interactive pointer-driven wind (pushes snow in mouse direction, settles back in ~1s)
+    const canTrackPointer = !window.matchMedia || window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    let lastMouseX = null;
+    let lastMouseY = null;
+    let lastMouseTime = 0;
+    let targetWindX = 0;
+    let targetWindY = 0;
+    let windX = 0;
+    let windY = 0;
+    const MAX_WIND_X = 7.5;
+    const MAX_WIND_Y = 3.2;
+
+    const clamp = (val, min, max) => Math.max(min, Math.min(max, val));
+
+    if (canTrackPointer) {
+        window.addEventListener('mousemove', (e) => {
+            const now = performance.now();
+            if (lastMouseX !== null && lastMouseY !== null) {
+                const elapsed = Math.max(8, Math.min(now - lastMouseTime, 80));
+                const vx = ((e.clientX - lastMouseX) / elapsed) * 16;
+                const vy = ((e.clientY - lastMouseY) / elapsed) * 16;
+                targetWindX = clamp(targetWindX * 0.35 + vx * 0.45, -MAX_WIND_X, MAX_WIND_X);
+                targetWindY = clamp(targetWindY * 0.35 + vy * 0.28, -MAX_WIND_Y, MAX_WIND_Y);
+            }
+            lastMouseX = e.clientX;
+            lastMouseY = e.clientY;
+            lastMouseTime = now;
+        }, { passive: true });
+
+        document.addEventListener('mouseleave', () => {
+            lastMouseX = null;
+            lastMouseY = null;
+        });
+    }
 
     const syncFlakeCount = (scatterNew) => {
         const target = getTargetCount();
@@ -641,16 +677,35 @@ function initSnowfallEffect() {
         const dt = Math.min(deltaRatio, 3);
         time += 0.016 * dt;
 
+        // Smoothly chase pointer wind and decay back to calm in ~1 second
+        const ease = 1 - Math.pow(0.8, dt);
+        windX += (targetWindX - windX) * ease;
+        windY += (targetWindY - windY) * ease;
+
+        const targetDecay = Math.pow(0.035, dt / 60);
+        targetWindX *= targetDecay;
+        targetWindY *= targetDecay;
+        if (Math.abs(targetWindX) < 0.01) targetWindX = 0;
+        if (Math.abs(targetWindY) < 0.01) targetWindY = 0;
+        if (Math.abs(windX) < 0.005) windX = 0;
+        if (Math.abs(windY) < 0.005) windY = 0;
+
         ctx.clearRect(0, 0, width, height);
         const isDark = document.documentElement.classList.contains('dark');
 
         for (let i = 0; i < flakes.length; i++) {
             const f = flakes[i];
-            f.y += f.speedY * dt;
-            f.x += (Math.sin(time * f.swaySpeed + f.swayOffset) * f.swayAmp + f.driftX) * dt;
+            const gustX = windX * f.depthFactor;
+            const gustY = windY * f.depthFactor;
+
+            f.y += (f.speedY + gustY) * dt;
+            f.x += (Math.sin(time * f.swaySpeed + f.swayOffset) * f.swayAmp + f.driftX + gustX) * dt;
 
             if (f.y - f.radius > height + 8) {
                 Object.assign(f, createFlake(false));
+            } else if (f.y < -48) {
+                f.y = height + f.radius + 4;
+                f.x = Math.random() * width;
             } else if (f.x > width + 12) {
                 f.x = -10;
             } else if (f.x < -12) {
@@ -687,6 +742,16 @@ function initSnowfallEffect() {
                 ctx.globalAlpha = alpha;
                 ctx.drawImage(sprite, f.x - drawRadius, f.y - drawRadius, drawRadius * 2, drawRadius * 2);
                 ctx.globalAlpha = 1;
+            } else if (Math.abs(gustX) > 0.6 || Math.abs(gustY) > 0.6) {
+                // Subtle breeze trail along the direction of movement during strong mouse sweeps
+                const trailScale = Math.min(2.2, 0.8 + Math.hypot(gustX, gustY) * 0.22);
+                ctx.beginPath();
+                ctx.strokeStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
+                ctx.lineWidth = f.radius * 1.45;
+                ctx.lineCap = 'round';
+                ctx.moveTo(f.x, f.y);
+                ctx.lineTo(f.x - gustX * trailScale, f.y - (f.speedY + gustY) * trailScale);
+                ctx.stroke();
             } else {
                 ctx.beginPath();
                 ctx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
