@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Deven Rajput — Full Stack Developer & AI Enthusiast</title>
-    <meta name="description" content="Portfolio of Deven Rajput — Full Stack App & Web Developer building cross-platform mobile applications, scalable web platforms, and AI-powered digital products.">
+    <title>Deven Rajput — Full Stack &amp; Mobile Engineer</title>
+    <meta name="description" content="Portfolio of Deven Rajput — Full Stack App & Web Developer building cross-platform mobile applications, web platforms, and practical digital products.">
 
     <!-- Open Graph / Social Meta -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Deven Rajput — Full Stack Developer & AI Enthusiast">
-    <meta property="og:description" content="Full Stack App & Web Developer architecting modern mobile applications and scalable web platforms.">
+    <meta property="og:title" content="Deven Rajput — Full Stack &amp; Mobile Engineer">
+    <meta property="og:description" content="Full Stack App & Web Developer building modern mobile applications and web platforms.">
     <meta property="og:image" content="assets/images/hero-clean.png">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Deven Rajput — Full Stack Developer & AI Enthusiast">
-    <meta name="twitter:description" content="Full Stack App & Web Developer architecting modern mobile applications and scalable web platforms.">
+    <meta name="twitter:title" content="Deven Rajput — Full Stack &amp; Mobile Engineer">
+    <meta name="twitter:description" content="Full Stack App & Web Developer building modern mobile applications and web platforms.">
     <meta name="twitter:image" content="assets/images/hero-clean.png">
 
     <!-- Favicon -->
@@ -29,1333 +29,685 @@
             } catch (e) {}
         })();
     </script>
-    
-    <!-- External Libraries & Frameworks -->
+
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Editorial Typography: Instrument Serif + Inter + IBM Plex Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800;900&family=Montserrat:wght@200;300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Icons & Motion -->
     <script src="https://unpkg.com/lucide@latest"></script>
-    
-    <!-- GSAP & Animation Libraries -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    
-    <!-- Tailwind Configuration -->
+
     <script>
         tailwind.config = {
             darkMode: 'class',
             theme: {
                 extend: {
                     colors: {
-                        gold: {
-                            DEFAULT: '#c5a059',
-                            light: '#dfba73',
-                            dark: '#9e7f3b',
-                            muted: 'rgba(197, 160, 89, 0.85)',
-                            glow: 'rgba(197, 160, 89, 0.35)'
+                        paper: '#F5F2EC',
+                        ink: '#171513',
+                        umber: '#11100F',
+                        surface: {
+                            light: '#ECE8DF',
+                            dark: '#191715'
                         },
-                        cinema: {
-                            black: '#050505',
-                            card: '#0a0a09',
-                            surface: '#0e0e0d',
-                            border: 'rgba(255, 255, 255, 0.08)'
+                        muted: {
+                            light: '#5E5850',
+                            dark: '#9C958B'
                         },
-                        lime: {
-                            DEFAULT: '#c5a059',
-                            light: '#dfba73',
-                            dark: '#9e7f3b'
-                        },
-                        obsidian: '#050505',
-                        darkcard: '#0a0a09',
+                        accent: {
+                            light: '#A63A2B',
+                            dark: '#DF6B52'
+                        }
                     },
                     fontFamily: {
-                        cinzel: ['"Cinzel"', 'serif'],
-                        serif: ['"Cinzel"', 'serif'],
-                        sans: ['"Montserrat"', '"Plus Jakarta Sans"', 'sans-serif'],
-                        display: ['"Cinzel"', '"Outfit"', 'serif'],
+                        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+                        sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+                        mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace']
                     }
                 }
             }
         }
     </script>
 
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/style.css?v=2">
 </head>
-<body class="antialiased bg-[#f8f7f4] dark:bg-[#050505] text-gray-900 dark:text-[#f5f5f5] selection:bg-[#c5a059] selection:text-black transition-colors duration-300 relative min-h-screen overflow-x-hidden">
+<body class="antialiased bg-[#F5F2EC] dark:bg-[#11100F] text-[#171513] dark:text-[#F2EEE7] font-sans transition-colors duration-300 overflow-x-hidden">
 
-    <!-- ==================== MODERN CINEMATIC SPLASH SCREEN ==================== -->
-    <div id="cinematic-intro" class="splash-screen-root" role="region" aria-label="Loading Screen">
-        <!-- Ambient radial glow behind content -->
-        <div class="splash-ambient-glow" aria-hidden="true"></div>
-        <div class="intro-grain-overlay" aria-hidden="true"></div>
-
-        <!-- Center Stage Content -->
-        <div class="splash-center-content">
-            <!-- Sleek Glowing Circular Monogram Emblem -->
-            <div class="splash-emblem-wrap">
-                <svg class="splash-circle-svg" viewBox="0 0 100 100" aria-hidden="true">
-                    <circle cx="50" cy="50" r="44" class="splash-circle-track" />
-                    <circle id="splash-progress-circle" cx="50" cy="50" r="44" class="splash-circle-bar" />
-                </svg>
-                <div class="splash-monogram">
-                    <span class="splash-monogram-text">DR</span>
-                </div>
-            </div>
-
-            <!-- Name and Tagline -->
-            <div class="splash-text-wrap">
-                <p class="splash-name">DEVEN RAJPUT</p>
-                <p class="splash-tagline">
-                    <span>FULL STACK DEVELOPER</span>
-                    <span class="splash-dot">•</span>
-                    <span>AI ENTHUSIAST</span>
-                </p>
-            </div>
-
-            <!-- Prominent Loading Bar & Dynamic Text -->
-            <div class="splash-progress-container">
-                <div class="splash-status-row">
-                    <span id="splash-status-text" class="splash-status-text">INITIALIZING EXPERIENCE...</span>
-                    <div class="splash-counter-box">
-                        <span id="splash-counter" class="splash-counter-num">00</span>
-                        <span class="splash-counter-symbol">%</span>
-                    </div>
-                </div>
-                <div class="splash-bar-track">
-                    <div id="splash-progress-bar" class="splash-bar-fill"></div>
-                </div>
+    <!-- ==================== MINIMAL EDITORIAL INTRO ==================== -->
+    <div id="cinematic-intro" class="intro-curtain" role="region" aria-label="Intro screen">
+        <div class="intro-inner">
+            <p class="font-serif text-4xl sm:text-5xl tracking-[-0.02em] text-[#F2EEE7] intro-wordmark">
+                Deven <span class="italic text-[#DF6B52]">Rajput</span>
+            </p>
+            <div class="intro-rule-track" aria-hidden="true">
+                <div id="splash-progress-bar" class="intro-rule-fill"></div>
             </div>
         </div>
-
-        <!-- Minimalist Skip Prompt -->
-        <button id="skip-intro-btn" type="button" class="splash-skip-btn" aria-label="Skip splash screen">
-            <span>PRESS TO ENTER</span>
-            <span class="splash-skip-arrow" aria-hidden="true">→</span>
+        <button id="skip-intro-btn" type="button" class="intro-skip" aria-label="Skip intro">
+            Skip
         </button>
     </div>
 
-    <!-- Global Cinematic Background Architecture -->
-    <div class="fixed inset-0 pointer-events-none bg-[#f8f7f4] dark:bg-[#050505] transition-colors duration-300" style="z-index: -30;"></div>
-    <!-- Global Atmospheric Spotlight -->
-    <div class="fixed inset-0 pointer-events-none" style="z-index: -25; background: radial-gradient(circle at 50% 25%, rgba(197, 160, 89, 0.05) 0%, rgba(255, 255, 255, 0.01) 35%, transparent 70%);"></div>
-    <!-- Global Film Grain Overlay -->
-    <div class="fixed inset-0 pointer-events-none intro-grain-overlay opacity-30" style="z-index: -20;"></div>
-    <!-- Subtle Atmospheric Snowfall Overlay (driven by GSAP ticker) -->
-    <canvas id="snowfall-canvas" class="snowfall-canvas fixed inset-0 w-full h-full pointer-events-none" aria-hidden="true"></canvas>
-
-    <!-- ==================== CINEMATIC GLOBAL NAVIGATION ==================== -->
-    <header id="header" class="fixed top-0 left-0 w-full z-50 transition-all duration-500 py-4 sm:py-5 px-4 sm:px-8">
-        <nav class="max-w-[1380px] mx-auto flex items-center justify-between">
-            <!-- Brand Wordmark: DEV. -->
-            <a href="#home" class="flex items-center gap-2 group cursor-pointer" aria-label="Home">
-                <span class="font-cinzel text-xl sm:text-2xl font-bold tracking-[0.25em] text-white group-hover:text-[#c5a059] transition-colors duration-300">
-                    DEV<span class="text-[#c5a059] group-hover:text-white transition-colors duration-300">.</span>
-                </span>
-                <span class="hidden sm:inline-block font-mono text-[9px] tracking-[0.35em] text-gray-500 border-l border-white/10 pl-2.5 uppercase">
-                    PORTFOLIO
+    <!-- ==================== HEADER / NAVIGATION ==================== -->
+    <header id="header" class="fixed top-0 left-0 w-full z-50 transition-all duration-300">
+        <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 h-[72px] flex items-center justify-between">
+            <!-- Brand -->
+            <a href="#home" class="group flex items-baseline gap-2.5 shrink-0" aria-label="Home">
+                <span class="font-serif text-[26px] leading-none tracking-[-0.02em] text-[#171513] dark:text-[#F2EEE7]">
+                    Deven Rajput<span class="text-[#A63A2B] dark:text-[#DF6B52]">.</span>
                 </span>
             </a>
 
-            <!-- Floating Nav Pill (Desktop) -->
-            <div id="desktop-nav-bar" class="hidden md:flex items-center bg-[#0d0d0c]/70 backdrop-blur-md px-2 py-1.5 rounded-full border border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.5)] nav-pill">
-                <ul class="flex items-center space-x-1 text-xs tracking-[0.18em] font-medium font-sans uppercase">
-                    <li>
-                        <a href="#about" class="nav-link nav-tab px-4 py-2 rounded-full text-gray-400 hover:text-white transition-all duration-300 hover:bg-white/[0.06] inline-block">About</a>
-                    </li>
-                    <li>
-                        <a href="#skills" class="nav-link nav-tab px-4 py-2 rounded-full text-gray-400 hover:text-white transition-all duration-300 hover:bg-white/[0.06] inline-block">Skills</a>
-                    </li>
-                    <li>
-                        <a href="#services" class="nav-link nav-tab px-4 py-2 rounded-full text-gray-400 hover:text-white transition-all duration-300 hover:bg-white/[0.06] inline-block">Services</a>
-                    </li>
-                    <li>
-                        <a href="#projects" class="nav-link nav-tab px-4 py-2 rounded-full text-gray-400 hover:text-white transition-all duration-300 hover:bg-white/[0.06] inline-block">Projects</a>
-                    </li>
-                    <li>
-                        <a href="#qualifications" class="nav-link nav-tab px-4 py-2 rounded-full text-gray-400 hover:text-white transition-all duration-300 hover:bg-white/[0.06] inline-block">Experience</a>
-                    </li>
-                    <li>
-                        <a href="#contact" class="nav-link nav-tab px-4 py-2 rounded-full text-gray-400 hover:text-white transition-all duration-300 hover:bg-white/[0.06] inline-block">Contact</a>
-                    </li>
-                </ul>
-            </div>
+            <!-- Desktop Flat Navigation -->
+            <nav aria-label="Primary" class="hidden md:flex items-center gap-7 lg:gap-8">
+                <a href="#projects" class="nav-link nav-tab text-[13px] font-medium text-[#5E5850] dark:text-[#9C958B] hover:text-[#171513] dark:hover:text-[#F2EEE7] transition-colors">Work</a>
+                <a href="#about" class="nav-link nav-tab text-[13px] font-medium text-[#5E5850] dark:text-[#9C958B] hover:text-[#171513] dark:hover:text-[#F2EEE7] transition-colors">About</a>
+                <a href="#skills" class="nav-link nav-tab text-[13px] font-medium text-[#5E5850] dark:text-[#9C958B] hover:text-[#171513] dark:hover:text-[#F2EEE7] transition-colors">Skills</a>
+                <a href="#qualifications" class="nav-link nav-tab text-[13px] font-medium text-[#5E5850] dark:text-[#9C958B] hover:text-[#171513] dark:hover:text-[#F2EEE7] transition-colors">Experience</a>
+                <a href="#contact" class="nav-link nav-tab text-[13px] font-medium text-[#5E5850] dark:text-[#9C958B] hover:text-[#171513] dark:hover:text-[#F2EEE7] transition-colors">Contact</a>
+            </nav>
 
-            <!-- Right Side: Theme Toggle, Contact CTA & Mobile Hamburger -->
-            <div class="flex items-center gap-2.5 sm:gap-3">
-                <!-- Light / Dark Mode Toggle Button -->
-                <button id="theme-button" class="w-10 h-10 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 hover:border-[#c5a059]/50 flex items-center justify-center text-gray-300 hover:text-[#c5a059] transition-all duration-300 active:scale-95 cursor-pointer shadow-sm" aria-label="Toggle Theme" title="Toggle Theme">
+            <!-- Right Controls -->
+            <div class="flex items-center gap-3">
+                <button id="theme-button" type="button" class="w-9 h-9 rounded-full border border-[#171513]/15 dark:border-[#F2EEE7]/15 flex items-center justify-center text-[#171513] dark:text-[#F2EEE7] hover:border-[#A63A2B] dark:hover:border-[#DF6B52] hover:text-[#A63A2B] dark:hover:text-[#DF6B52] transition-colors cursor-pointer" aria-label="Switch Theme" title="Switch Theme">
                     <i data-lucide="sun" class="w-4 h-4"></i>
                 </button>
 
-                <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#a37c30]/50 dark:border-[#c5a059]/40 bg-[#c5a059]/15 dark:bg-[#c5a059]/10 hover:bg-[#c5a059] text-gray-900 dark:text-gray-200 hover:text-black font-mono text-xs uppercase tracking-[0.2em] transition-all duration-300 shadow-sm hover:shadow-[0_0_20px_rgba(197,160,89,0.3)] group">
-                    <span>LET'S TALK</span>
-                    <span class="group-hover:translate-x-0.5 transition-transform">→</span>
+                <a href="#contact" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 text-[13px] font-medium bg-[#171513] dark:bg-[#F2EEE7] text-[#F5F2EC] dark:text-[#11100F] hover:bg-[#A63A2B] dark:hover:bg-[#DF6B52] dark:hover:text-[#11100F] transition-colors rounded-sm">
+                    <span>Get in touch</span>
+                    <span aria-hidden="true">↗</span>
                 </a>
 
-                <!-- Mobile Hamburger Toggle -->
-                <button id="nav-toggle" class="md:hidden w-10 h-10 rounded-full bg-white/[0.06] border border-white/10 flex items-center justify-center text-gray-300 hover:text-white transition-transform active:scale-95" aria-label="Open Navigation" aria-expanded="false" aria-controls="mobile-menu">
-                    <i data-lucide="menu" class="w-5 h-5"></i>
+                <button id="nav-toggle" type="button" class="md:hidden w-9 h-9 rounded-full border border-[#171513]/15 dark:border-[#F2EEE7]/15 flex items-center justify-center text-[#171513] dark:text-[#F2EEE7]" aria-label="Open Navigation" aria-expanded="false" aria-controls="mobile-menu">
+                    <i data-lucide="menu" class="w-4 h-4"></i>
                 </button>
             </div>
-        </nav>
+        </div>
     </header>
 
-    <!-- Mobile Navigation Backdrop Overlay -->
-    <div id="mobile-menu-overlay" class="fixed inset-0 bg-black/80 backdrop-blur-md z-40 hidden opacity-0 transition-opacity duration-300 md:hidden" aria-hidden="true"></div>
+    <!-- Mobile Backdrop -->
+    <div id="mobile-menu-overlay" class="fixed inset-0 bg-black/50 backdrop-blur-[2px] z-40 hidden opacity-0 transition-opacity duration-300 md:hidden" aria-hidden="true"></div>
 
-    <!-- Mobile Navigation Drawer -->
-    <div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation Menu" class="fixed top-0 -right-full w-4/5 max-w-sm h-full bg-[#0a0a09]/95 backdrop-blur-xl border-l border-white/10 z-50 transition-all duration-300 shadow-2xl p-6 sm:p-8 flex flex-col justify-between md:hidden">
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation Menu" class="fixed top-0 -right-full w-[82%] max-w-xs h-full bg-[#F5F2EC] dark:bg-[#141312] border-l border-[#171513]/10 dark:border-[#F2EEE7]/10 z-50 transition-all duration-300 p-6 flex flex-col justify-between md:hidden">
         <div>
-            <div class="flex items-center justify-between pb-6 border-b border-white/10">
-                <div class="flex items-center gap-2">
-                    <span class="font-cinzel text-xl font-bold tracking-[0.25em] text-white">DEV<span class="text-[#c5a059]">.</span></span>
-                </div>
-                <button id="nav-close" class="p-2 rounded-full hover:bg-white/10 text-gray-400 hover:text-white transition-colors" aria-label="Close Navigation">
-                    <i data-lucide="x" class="w-5 h-5"></i>
+            <div class="flex items-center justify-between pb-5 border-b border-[#171513]/10 dark:border-[#F2EEE7]/10">
+                <span class="font-serif text-2xl text-[#171513] dark:text-[#F2EEE7]">Deven Rajput<span class="text-[#A63A2B] dark:text-[#DF6B52]">.</span></span>
+                <button id="nav-close" type="button" class="w-9 h-9 rounded-full border border-[#171513]/15 dark:border-[#F2EEE7]/15 flex items-center justify-center text-[#171513] dark:text-[#F2EEE7]" aria-label="Close Navigation">
+                    <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
-            <ul class="flex flex-col space-y-3 mt-8 text-sm uppercase tracking-[0.22em] font-sans">
-                <li><a href="#about" class="nav-link block px-4 py-3 rounded-xl text-gray-300 hover:text-[#c5a059] hover:bg-white/[0.04] transition-colors"><span class="text-xs text-[#c5a059]/60 font-mono mr-2">01</span> About</a></li>
-                <li><a href="#skills" class="nav-link block px-4 py-3 rounded-xl text-gray-300 hover:text-[#c5a059] hover:bg-white/[0.04] transition-colors"><span class="text-xs text-[#c5a059]/60 font-mono mr-2">02</span> Skills</a></li>
-                <li><a href="#services" class="nav-link block px-4 py-3 rounded-xl text-gray-300 hover:text-[#c5a059] hover:bg-white/[0.04] transition-colors"><span class="text-xs text-[#c5a059]/60 font-mono mr-2">03</span> Services</a></li>
-                <li><a href="#projects" class="nav-link block px-4 py-3 rounded-xl text-gray-300 hover:text-[#c5a059] hover:bg-white/[0.04] transition-colors"><span class="text-xs text-[#c5a059]/60 font-mono mr-2">04</span> Projects</a></li>
-                <li><a href="#qualifications" class="nav-link block px-4 py-3 rounded-xl text-gray-300 hover:text-[#c5a059] hover:bg-white/[0.04] transition-colors"><span class="text-xs text-[#c5a059]/60 font-mono mr-2">05</span> Experience</a></li>
-                <li><a href="#contact" class="nav-link block px-4 py-3 rounded-xl text-gray-300 hover:text-[#c5a059] hover:bg-white/[0.04] transition-colors"><span class="text-xs text-[#c5a059]/60 font-mono mr-2">06</span> Contact</a></li>
+            <ul class="flex flex-col mt-6 divide-y divide-[#171513]/10 dark:divide-[#F2EEE7]/10">
+                <li><a href="#projects" class="nav-link flex items-baseline gap-3 py-4 text-base text-[#171513] dark:text-[#F2EEE7] hover:text-[#A63A2B] dark:hover:text-[#DF6B52] transition-colors"><span class="font-mono text-[11px] text-[#A63A2B] dark:text-[#DF6B52]">01</span> Work</a></li>
+                <li><a href="#about" class="nav-link flex items-baseline gap-3 py-4 text-base text-[#171513] dark:text-[#F2EEE7] hover:text-[#A63A2B] dark:hover:text-[#DF6B52] transition-colors"><span class="font-mono text-[11px] text-[#A63A2B] dark:text-[#DF6B52]">02</span> About</a></li>
+                <li><a href="#skills" class="nav-link flex items-baseline gap-3 py-4 text-base text-[#171513] dark:text-[#F2EEE7] hover:text-[#A63A2B] dark:hover:text-[#DF6B52] transition-colors"><span class="font-mono text-[11px] text-[#A63A2B] dark:text-[#DF6B52]">03</span> Skills</a></li>
+                <li><a href="#qualifications" class="nav-link flex items-baseline gap-3 py-4 text-base text-[#171513] dark:text-[#F2EEE7] hover:text-[#A63A2B] dark:hover:text-[#DF6B52] transition-colors"><span class="font-mono text-[11px] text-[#A63A2B] dark:text-[#DF6B52]">04</span> Experience</a></li>
+                <li><a href="#contact" class="nav-link flex items-baseline gap-3 py-4 text-base text-[#171513] dark:text-[#F2EEE7] hover:text-[#A63A2B] dark:hover:text-[#DF6B52] transition-colors"><span class="font-mono text-[11px] text-[#A63A2B] dark:text-[#DF6B52]">05</span> Contact</a></li>
             </ul>
         </div>
-        <div class="pt-6 border-t border-white/10">
-            <a href="#contact" class="w-full flex items-center justify-center gap-2 py-3 px-6 rounded-full bg-[#c5a059] text-black font-semibold tracking-wider text-xs uppercase transition-transform active:scale-95 shadow-[0_0_20px_rgba(197,160,89,0.3)]">
-                <span>LET'S TALK</span>
-                <span>→</span>
+        <div class="pt-5 border-t border-[#171513]/10 dark:border-[#F2EEE7]/10">
+            <a href="#contact" class="w-full inline-flex items-center justify-center gap-2 py-3 px-5 bg-[#171513] dark:bg-[#F2EEE7] text-[#F5F2EC] dark:text-[#11100F] text-sm font-medium rounded-sm">
+                <span>Start a conversation</span>
+                <span aria-hidden="true">↗</span>
             </a>
         </div>
     </div>
 
-    <main class="relative z-[1]">
-        <!-- ==================== HOME / HERO SECTION ==================== -->
-        <section id="home" class="relative w-full min-h-screen flex flex-col justify-between pt-24 sm:pt-28 pb-6 sm:pb-8 px-4 sm:px-8 lg:px-12 overflow-hidden bg-transparent transition-colors duration-300">
-            <!-- Atmospheric Lighting behind Hero -->
-            <div class="hero-ambient-glow absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[550px] bg-gradient-to-tr from-[#c5a059]/10 via-[#c5a059]/5 to-transparent rounded-full blur-[130px] pointer-events-none z-0"></div>
+    <main>
+        <!-- ==================== HERO SECTION ==================== -->
+        <section id="home" class="pt-28 sm:pt-32 lg:pt-36 pb-16 sm:pb-20 lg:pb-24 px-5 sm:px-8 lg:px-12">
+            <div class="max-w-[1280px] mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-end">
 
-            <!-- Atmospheric Backdrop (All Viewports) -->
-            <div class="hero-backdrop pointer-events-none select-none absolute inset-0 overflow-hidden z-0" aria-hidden="true">
-                <div class="hero-grid"></div>
-                <div class="hero-orbit"></div>
-                <div class="hero-orbit-inner"></div>
-                <div class="hero-vignette"></div>
-            </div>
-
-            <!-- Top Row inside Hero: Eyebrow on Left, Social Widget on Right -->
-            <div class="hero-top-row relative z-10 max-w-[1380px] w-full mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-2 sm:mb-4">
-                <!-- Eyebrow -->
-                <div class="hero-eyebrow-tag flex items-center gap-2 font-mono text-[9.5px] sm:text-xs tracking-[0.22em] sm:tracking-[0.28em] uppercase text-[#a37c30] dark:text-[#c5a059]">
-                    <span class="w-2 h-2 rounded-full bg-[#c5a059] animate-pulse"></span>
-                    <span>AVAILABLE FOR FREELANCE & FULL-TIME ROLES</span>
-                </div>
-
-                <!-- Social Accounts Widget -->
-                <div class="hero-exp-card hidden sm:flex items-center justify-between gap-3 bg-white/80 dark:bg-[#0e0e0d]/85 backdrop-blur-md border border-black/10 dark:border-white/10 rounded-2xl px-4 py-2 shadow-lg transition-all duration-300 hover:border-[#c5a059]/40">
-                    <span class="text-[11px] font-semibold tracking-wider text-gray-500 dark:text-gray-400 uppercase font-sans">Socials</span>
-                    <span class="inline-flex items-center gap-1.5 text-[9.5px] text-[#a37c30] dark:text-[#c5a059] font-mono mr-1">
-                        <span class="w-1.5 h-1.5 rounded-full bg-[#c5a059] animate-pulse"></span>
-                        <span>Online</span>
-                    </span>
-                    <div class="flex items-center gap-2">
-                        <!-- GitHub -->
-                        <a href="https://github.com/bossdevhere" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="w-7 h-7 rounded-lg bg-black/5 dark:bg-white/[0.05] hover:bg-[#c5a059]/20 border border-black/10 dark:border-white/10 hover:border-[#c5a059]/50 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:text-black dark:hover:text-white transition-all duration-300 hover:scale-105" title="GitHub">
-                            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                        </a>
-                        <!-- LinkedIn -->
-                        <a href="https://www.linkedin.com/in/devenrajput/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-7 h-7 rounded-lg bg-black/5 dark:bg-white/[0.05] hover:bg-[#c5a059]/20 border border-black/10 dark:border-white/10 hover:border-[#c5a059]/50 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:text-black dark:hover:text-white transition-all duration-300 hover:scale-105" title="LinkedIn">
-                            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-                        </a>
-                        <!-- Instagram -->
-                        <a href="https://www.instagram.com/hey.im.dev/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-7 h-7 rounded-lg bg-black/5 dark:bg-white/[0.05] hover:bg-[#c5a059]/20 border border-black/10 dark:border-white/10 hover:border-[#c5a059]/50 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:text-black dark:hover:text-white transition-all duration-300 hover:scale-105" title="Instagram">
-                            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Center Stage Content: Headline & Supporting Text & CTAs -->
-            <div class="hero-center-stage relative z-10 max-w-[1380px] w-full mx-auto my-auto py-2 sm:py-4 text-center">
-                <div class="max-w-4xl mx-auto flex flex-col items-center">
-                    <!-- Supporting Role Tag -->
-                    <p class="hero-supporting-text font-mono text-[10.5px] sm:text-xs tracking-[0.25em] sm:tracking-[0.3em] uppercase text-[#a37c30] dark:text-[#c5a059] mb-3 sm:mb-5 font-medium">
-                        Full Stack Developer <span class="text-black/30 dark:text-white/40">•</span> Mobile App Developer <span class="hidden md:inline text-black/30 dark:text-white/40">•</span> <span class="block md:inline">AI Enthusiast</span>
-                    </p>
-
-                    <!-- Main Headline: BUILDING IDEAS INTO REALITY. -->
-                    <h1 class="hero-main-title font-cinzel text-4xl sm:text-5xl md:text-7xl lg:text-[84px] font-bold text-gray-900 dark:text-white tracking-tight leading-[1.08] sm:leading-[1.06] mb-4 sm:mb-6">
-                        <span class="hero-word-line block overflow-hidden">
-                            <span class="hero-word inline-block">BUILDING</span>
-                            <span class="hero-word inline-block">IDEAS</span>
-                        </span>
-                        <span class="hero-word-line block overflow-hidden">
-                            <span class="hero-word inline-block">INTO</span>
-                            <span class="hero-word inline-block text-[#a37c30] dark:text-[#c5a059]">REALITY.</span>
-                        </span>
-                    </h1>
-
-                    <!-- Bio Paragraph -->
-                    <p class="hero-bio-desc max-w-2xl mx-auto text-gray-600 dark:text-gray-300 text-xs sm:text-[15px] leading-relaxed mb-6 sm:mb-8 font-sans font-light">
-                        Architecting modern mobile applications and scalable web platforms. Turning complex ideas into reliable, high-performance digital products through clean engineering and thoughtful development.
-                    </p>
-
-                    <!-- CTA Buttons -->
-                    <div class="hero-cta-group flex flex-wrap items-center justify-center gap-3 sm:gap-4">
-                        <!-- Primary CTA -->
-                        <a href="#projects" class="hero-btn-primary inline-flex items-center justify-center px-7 sm:px-8 py-3.5 rounded-full bg-[#c5a059] hover:bg-[#dfba73] text-black font-sans font-semibold text-xs tracking-[0.22em] uppercase transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-[0_0_25px_rgba(197,160,89,0.35)] group">
-                            <span>EXPLORE MY WORK</span>
-                            <span class="ml-2 group-hover:translate-x-1 transition-transform">→</span>
-                        </a>
-
-                        <!-- Secondary CTA -->
-                        <a href="#contact" class="hero-btn-secondary inline-flex items-center justify-center px-7 sm:px-8 py-3.5 rounded-full border border-black/20 dark:border-white/20 hover:border-[#c5a059] bg-black/[0.03] dark:bg-white/[0.03] hover:bg-black/[0.08] dark:hover:bg-white/[0.08] text-gray-900 dark:text-white font-sans font-semibold text-xs tracking-[0.22em] uppercase transition-all duration-300 transform hover:scale-105 active:scale-95">
-                            <span>GET IN TOUCH</span>
-                        </a>
-                    </div>
-
-                    <!-- Mobile-Only Social Links Row (< 640px) -->
-                    <div class="hero-mobile-socials flex sm:hidden items-center justify-center gap-3 mt-6">
-                        <a href="https://github.com/bossdevhere" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="w-10 h-10 rounded-full bg-black/[0.04] dark:bg-white/[0.05] hover:bg-[#c5a059]/20 border border-black/10 dark:border-white/15 hover:border-[#c5a059]/50 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:text-black dark:hover:text-white transition-all duration-300 active:scale-95" title="GitHub">
-                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                        </a>
-                        <a href="https://www.linkedin.com/in/devenrajput/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-10 h-10 rounded-full bg-black/[0.04] dark:bg-white/[0.05] hover:bg-[#c5a059]/20 border border-black/10 dark:border-white/15 hover:border-[#c5a059]/50 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:text-black dark:hover:text-white transition-all duration-300 active:scale-95" title="LinkedIn">
-                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-                        </a>
-                        <a href="https://www.instagram.com/hey.im.dev/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-full bg-black/[0.04] dark:bg-white/[0.05] hover:bg-[#c5a059]/20 border border-black/10 dark:border-white/15 hover:border-[#c5a059]/50 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:text-black dark:hover:text-white transition-all duration-300 active:scale-95" title="Instagram">
-                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Bottom Row: Scroll Indicator & Live Stats -->
-            <div class="hero-bottom-row relative z-10 max-w-[1380px] w-full mx-auto flex flex-col md:flex-row items-start md:items-end justify-between gap-4 pt-3.5 border-t border-black/10 dark:border-white/10">
-                <!-- Scroll Indicator -->
-                <div class="hero-scroll-indicator flex items-center gap-3 font-mono text-[9px] sm:text-[10px] tracking-[0.3em] uppercase text-gray-500 dark:text-gray-400">
-                    <span class="w-8 h-[1px] bg-gradient-to-r from-transparent via-[#c5a059] to-[#c5a059]"></span>
-                    <span>SCROLL TO DISCOVER</span>
-                    <span class="text-[#c5a059] animate-pulse">↓</span>
-                    <span class="md:hidden w-8 h-[1px] bg-gradient-to-l from-transparent via-[#c5a059] to-[#c5a059]"></span>
-                </div>
-
-                <!-- 3 Stats Columns -->
-                <div class="hero-stats-row grid grid-cols-3 gap-6 sm:gap-8 max-w-lg w-full">
-                    <!-- Stat 1 -->
-                    <div class="hero-stat-item group cursor-default">
-                        <div class="text-2xl sm:text-3xl font-cinzel font-bold text-gray-900 dark:text-white tracking-tight stat-number" data-target="0.5" data-decimal="true" data-suffix="+">0.5+</div>
-                        <div class="text-[10px] sm:text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 font-sans uppercase tracking-wider">Years Exp.</div>
-                        <div class="stat-line w-full h-[1px] bg-black/10 dark:bg-white/15 mt-2 group-hover:bg-[#c5a059] transition-colors duration-300"></div>
-                    </div>
-                    <!-- Stat 2 -->
-                    <div class="hero-stat-item group cursor-default">
-                        <div class="text-2xl sm:text-3xl font-cinzel font-bold text-gray-900 dark:text-white tracking-tight stat-number" data-target="30" data-suffix="+">30+</div>
-                        <div class="text-[10px] sm:text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 font-sans uppercase tracking-wider">Projects</div>
-                        <div class="stat-line w-full h-[1px] bg-black/10 dark:bg-white/15 mt-2 group-hover:bg-[#c5a059] transition-colors duration-300"></div>
-                    </div>
-                    <!-- Stat 3 -->
-                    <div class="hero-stat-item group cursor-default">
-                        <div class="text-2xl sm:text-3xl font-cinzel font-bold text-gray-900 dark:text-white tracking-tight stat-number" data-target="25" data-suffix="+">25+</div>
-                        <div class="text-[10px] sm:text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 font-sans uppercase tracking-wider">Technologies</div>
-                        <div class="stat-line w-full h-[1px] bg-black/10 dark:bg-white/15 mt-2 group-hover:bg-[#c5a059] transition-colors duration-300"></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== ABOUT SECTION ==================== -->
-        <section id="about" class="w-full py-12 sm:py-16 md:py-20 px-3 sm:px-6 md:px-8">
-            <div class="max-w-[1360px] mx-auto">
-                <div class="about-card rounded-[28px] sm:rounded-[36px] md:rounded-[46px] bg-white/80 dark:bg-[#0e0f0e]/85 backdrop-blur-2xl border border-white/80 dark:border-white/10 p-5 sm:p-10 md:p-14 lg:p-16 shadow-2xl relative overflow-hidden transition-all">
-                    
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-12 items-stretch">
-                        
-                        <!-- Left Column: Heading, Subheading, Bio Paragraph, and Hand-drawn Arrow -->
-                        <div class="about-col-left lg:col-span-4 flex flex-col justify-between">
-                            <div>
-                                <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-gray-900 dark:text-white font-display mb-3">About Me</h2>
-                                <h3 class="text-lg sm:text-xl font-bold text-[#a37c30] dark:text-[#c5a059] font-display mb-4">Turning Ideas Into Functional Digital Products.</h3>
-                                <div class="space-y-3.5 text-sm sm:text-[15px] text-gray-600 dark:text-gray-300 font-normal leading-relaxed">
-                                    <p>
-                                        I'm Deven Rajput, a Full Stack App & Web Developer passionate about building applications that solve real-world problems.
-                                    </p>
-                                    <p class="text-gray-500 dark:text-gray-400">
-                                        My development journey revolves around creating intuitive mobile experiences, responsive websites, and scalable backend systems. I enjoy working across the entire development process — from designing interfaces and developing frontend features to integrating APIs and managing databases.
-                                    </p>
-                                </div>
-                            </div>
-
-                            <!-- Subtle curved directional arrow (pointing towards center image) -->
-                            <div class="hidden lg:flex items-center pt-8 xl:pt-12 pl-4">
-                                <svg class="w-44 xl:w-52 text-gray-300 dark:text-neutral-700/80 transform rotate-[-8deg] pointer-events-none select-none" viewBox="0 0 200 130" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M 20 120 C 35 55, 105 20, 180 32" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/>
-                                    <path d="M 148 18 L 182 32 L 165 65" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </div>
-                        </div>
-
-                        <!-- Center Column: Single Featured Image (Deven Rajput) -->
-                        <div class="about-col-center lg:col-span-4 flex justify-center items-center">
-                            <div class="w-full max-w-[380px] h-full rounded-[28px] sm:rounded-[34px] overflow-hidden shadow-xl border border-black/[0.06] dark:border-white/10 bg-neutral-100 dark:bg-[#161716] group relative transition-all duration-300 hover:shadow-2xl hover:border-black/15 dark:hover:border-white/20 flex flex-col">
-                                <div class="w-full h-full min-h-[360px] sm:min-h-[460px] md:min-h-[500px] overflow-hidden relative">
-                                    <img src="assets/images/about-me.jpg" alt="Deven Rajput - Full Stack App & Web Developer" loading="lazy" decoding="async" class="w-full h-full object-cover object-[center_28%] transition-transform duration-700 ease-out group-hover:scale-105">
-                                    
-                                    <!-- Profile Description Overlay Card -->
-                                    <div class="absolute bottom-4 left-4 right-4 p-3.5 sm:p-4 rounded-2xl bg-black/70 backdrop-blur-md border border-white/15 text-white shadow-xl">
-                                        <p class="text-xs sm:text-[13px] text-gray-200 leading-snug font-normal">
-                                            A developer who enjoys turning ideas into working products, learning through experimentation, and solving problems with technology.
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Right Column: Elevated Card with End-to-End Development + Text Highlights in Block -->
-                        <div class="about-col-right lg:col-span-4 flex justify-center">
-                            <div class="about-stat-card w-full max-w-[380px] bg-white dark:bg-[#161716] border border-black/[0.06] dark:border-white/10 rounded-[28px] sm:rounded-[32px] p-6 sm:p-7 shadow-xl flex flex-col justify-between transition-all duration-300 hover:shadow-2xl hover:border-black/10 dark:hover:border-white/20">
-                                <div>
-                                    <!-- Top Row: Globe Icon Circle Badge & Circular ↗ Connect Button -->
-                                    <div class="flex items-center justify-between mb-6">
-                                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gray-100 dark:bg-white/10 border border-gray-200/60 dark:border-white/10 flex items-center justify-center text-gray-800 dark:text-white shadow-sm">
-                                            <svg class="w-7 h-7 stroke-current" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                                <circle cx="12" cy="12" r="10"></circle>
-                                                <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
-                                                <path d="M2 12h20"></path>
-                                            </svg>
-                                        </div>
-                                        <a href="#contact" aria-label="Connect with me" class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-gray-900 dark:bg-white text-white dark:text-black shadow-lg flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-[0_0_20px_rgba(255,255,255,0.4)] cursor-pointer group" title="Connect with me">
-                                            <svg class="w-5 h-5 stroke-current stroke-[2.5] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                                                <line x1="7" y1="17" x2="17" y2="7"></line>
-                                                <polyline points="7 7 17 7 17 17"></polyline>
-                                            </svg>
-                                        </a>
-                                    </div>
-
-                                    <!-- End-to-End Development Focus Header -->
-                                    <div class="text-2xl sm:text-3xl font-black text-gray-900 dark:text-white tracking-tight font-display mb-2 leading-tight">
-                                        End-to-End Development
-                                    </div>
-                                    <p class="text-sm sm:text-[14.5px] text-gray-500 dark:text-gray-400 font-medium leading-relaxed mb-6">
-                                        From frontend interfaces to backend integrations, building complete digital experiences.
-                                    </p>
-
-                                    <!-- Subtle Divider -->
-                                    <div class="h-px w-full bg-black/[0.06] dark:bg-white/10 mb-6"></div>
-
-                                    <!-- Highlights / Key text kept in the block -->
-                                    <div class="flex flex-col gap-5">
-                                        <!-- Highlight 1 -->
-                                        <div class="flex items-start gap-3.5">
-                                            <div class="w-9 h-9 rounded-full bg-gray-900 dark:bg-white text-white dark:text-black flex-shrink-0 flex items-center justify-center mt-0.5 shadow-sm">
-                                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                                                    <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z"/>
-                                                </svg>
-                                            </div>
-                                            <p class="text-xs sm:text-[13.5px] text-gray-600 dark:text-gray-300 leading-relaxed font-normal">
-                                                I've worked with technologies like Flutter, React Native, React.js, Node.js, Firebase, and Supabase, building projects that combine functionality, performance, and usability.
-                                            </p>
-                                        </div>
-
-                                        <!-- Highlight 2 -->
-                                        <div class="flex items-start gap-3.5">
-                                            <div class="w-9 h-9 rounded-full bg-gray-900 dark:bg-white text-white dark:text-black flex-shrink-0 flex items-center justify-center mt-0.5 shadow-sm">
-                                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                                                    <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z"/>
-                                                </svg>
-                                            </div>
-                                            <p class="text-xs sm:text-[13.5px] text-gray-600 dark:text-gray-300 leading-relaxed font-normal">
-                                                I'm always exploring new technologies, improving my problem-solving skills, and looking for opportunities to build meaningful products and grow as a developer.
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== SKILLS SECTION ==================== -->
-        <section id="skills" class="w-full py-16 sm:py-20 md:py-24 px-3 sm:px-6 md:px-8">
-            <div class="max-w-[1360px] mx-auto">
-                <h2 class="section-title">Technical Skills</h2>
-                <p class="section-subtitle">Technologies I Work With</p>
-                <div class="grid md:grid-cols-2 gap-6 sm:gap-10">
-                    <!-- Frontend & Mobile -->
-                    <div class="card p-5 sm:p-7 md:p-8">
-                        <h3 class="text-xl font-bold mb-6 font-display text-gray-900 dark:text-white flex items-center gap-2">
-                            <i data-lucide="smartphone" class="w-5 h-5 text-[#a37c30] dark:text-[#c5a059]"></i>
-                            <span>Frontend & Mobile</span>
-                        </h3>
-                        <div class="space-y-5">
-                            <div class="skill-item">
-                                <div class="flex justify-between mb-1.5"><span class="text-sm font-semibold">React.js & Next.js</span><span class="text-xs font-semibold text-gray-500">85%</span></div>
-                                <div class="progress-bar"><div class="progress-bar-fill" style="width: 85%"></div></div>
-                            </div>
-                            <div class="skill-item">
-                                <div class="flex justify-between mb-1.5"><span class="text-sm font-semibold">React Native & Expo</span><span class="text-xs font-semibold text-gray-500">80%</span></div>
-                                <div class="progress-bar"><div class="progress-bar-fill" style="width: 80%"></div></div>
-                            </div>
-                            <div class="skill-item">
-                                <div class="flex justify-between mb-1.5"><span class="text-sm font-semibold">Flutter & Dart</span><span class="text-xs font-semibold text-gray-500">85%</span></div>
-                                <div class="progress-bar"><div class="progress-bar-fill" style="width: 85%"></div></div>
-                            </div>
-                            <div class="skill-item">
-                                <div class="flex justify-between mb-1.5"><span class="text-sm font-semibold">JavaScript, HTML & CSS</span><span class="text-xs font-semibold text-gray-500">90%</span></div>
-                                <div class="progress-bar"><div class="progress-bar-fill" style="width: 90%"></div></div>
-                            </div>
-                            <div class="skill-item">
-                                <div class="flex justify-between mb-1.5"><span class="text-sm font-semibold">Tailwind CSS & GSAP</span><span class="text-xs font-semibold text-gray-500">90%</span></div>
-                                <div class="progress-bar"><div class="progress-bar-fill" style="width: 90%"></div></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Backend & Database -->
-                    <div class="card p-5 sm:p-7 md:p-8">
-                        <h3 class="text-xl font-bold mb-6 font-display text-gray-900 dark:text-white flex items-center gap-2">
-                            <i data-lucide="server" class="w-5 h-5 text-[#a37c30] dark:text-[#c5a059]"></i>
-                            <span>Backend & Database</span>
-                        </h3>
-                        <div class="space-y-5">
-                            <div class="skill-item">
-                                <div class="flex justify-between mb-1.5"><span class="text-sm font-semibold">Node.js & Express.js</span><span class="text-xs font-semibold text-gray-500">80%</span></div>
-                                <div class="progress-bar"><div class="progress-bar-fill" style="width: 80%"></div></div>
-                            </div>
-                            <div class="skill-item">
-                                <div class="flex justify-between mb-1.5"><span class="text-sm font-semibold">Supabase & Firebase</span><span class="text-xs font-semibold text-gray-500">85%</span></div>
-                                <div class="progress-bar"><div class="progress-bar-fill" style="width: 85%"></div></div>
-                            </div>
-                            <div class="skill-item">
-                                <div class="flex justify-between mb-1.5"><span class="text-sm font-semibold">MongoDB</span><span class="text-xs font-semibold text-gray-500">75%</span></div>
-                                <div class="progress-bar"><div class="progress-bar-fill" style="width: 75%"></div></div>
-                            </div>
-                            <div class="skill-item">
-                                <div class="flex justify-between mb-1.5"><span class="text-sm font-semibold">REST API Integration</span><span class="text-xs font-semibold text-gray-500">85%</span></div>
-                                <div class="progress-bar"><div class="progress-bar-fill" style="width: 85%"></div></div>
-                            </div>
-                            <div class="skill-item">
-                                <div class="flex justify-between mb-1.5"><span class="text-sm font-semibold">Authentication & Authorization</span><span class="text-xs font-semibold text-gray-500">80%</span></div>
-                                <div class="progress-bar"><div class="progress-bar-fill" style="width: 80%"></div></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Tools & Platforms Pill Row -->
-                <div class="mt-8 card p-5 sm:p-6 text-center">
-                    <h4 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-4 font-mono">Tools & Platforms</h4>
-                    <div class="flex flex-wrap items-center justify-center gap-2.5">
-                        <span class="px-3.5 py-1.5 rounded-xl bg-gray-100 dark:bg-white/5 border border-gray-200/60 dark:border-white/10 text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300">Git & GitHub</span>
-                        <span class="px-3.5 py-1.5 rounded-xl bg-gray-100 dark:bg-white/5 border border-gray-200/60 dark:border-white/10 text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300">Postman</span>
-                        <span class="px-3.5 py-1.5 rounded-xl bg-gray-100 dark:bg-white/5 border border-gray-200/60 dark:border-white/10 text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300">Figma</span>
-                        <span class="px-3.5 py-1.5 rounded-xl bg-gray-100 dark:bg-white/5 border border-gray-200/60 dark:border-white/10 text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300">Android Studio</span>
-                        <span class="px-3.5 py-1.5 rounded-xl bg-gray-100 dark:bg-white/5 border border-gray-200/60 dark:border-white/10 text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300">Xcode</span>
-                        <span class="px-3.5 py-1.5 rounded-xl bg-gray-100 dark:bg-white/5 border border-gray-200/60 dark:border-white/10 text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300">VS Code</span>
-                        <span class="px-3.5 py-1.5 rounded-xl bg-gray-100 dark:bg-white/5 border border-gray-200/60 dark:border-white/10 text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300">Vite</span>
-                        <span class="px-3.5 py-1.5 rounded-xl bg-gray-100 dark:bg-white/5 border border-gray-200/60 dark:border-white/10 text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300">npm & pnpm</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== SERVICES SECTION ==================== -->
-        <section id="services" class="w-full py-16 sm:py-20 md:py-24 px-3 sm:px-6 md:px-8">
-            <div class="max-w-[1360px] mx-auto">
-                <!-- Top Header: Title on Left, Description Paragraph on Right -->
-                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 lg:gap-12 mb-12 sm:mb-16">
-                    <div class="max-w-2xl">
-                        <span class="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#a37c30] dark:text-[#c5a059] font-mono block mb-3">
-                            AREAS OF EXPERTISE
-                        </span>
-                        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-gray-900 dark:text-white font-display leading-[1.15]">
-                            What I Bring to the Table
-                        </h2>
-                    </div>
-                    <div class="max-w-md lg:max-w-lg lg:pb-1">
-                        <h3 class="text-base sm:text-lg font-semibold text-gray-900 dark:text-gray-200 mb-1">
-                            Development Skills Beyond Writing Code
-                        </h3>
-                        <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 font-normal leading-relaxed">
-                            With hands-on experience across the entire stack, I build practical, scalable solutions and turn complex concepts into polished digital products.
+                    <!-- Left Column: Editorial Headline & Copy -->
+                    <div class="lg:col-span-7 flex flex-col">
+                        <p class="hero-stagger font-mono text-[11px] sm:text-xs uppercase tracking-[0.14em] text-[#A63A2B] dark:text-[#DF6B52] mb-6 sm:mb-8">
+                            Full-Stack &amp; Mobile Engineer — Hyderabad, India
                         </p>
-                    </div>
-                </div>
 
-                <!-- 4 Feature Cards Grid -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
-                    <!-- Card 1: Mobile App Development -->
-                    <div class="service-card group bg-white/80 dark:bg-[#141514]/85 backdrop-blur-xl border border-white/80 dark:border-white/10 rounded-[24px] sm:rounded-[28px] p-6 sm:p-7 md:p-8 flex flex-col justify-between shadow-md hover:shadow-2xl hover:border-black/10 dark:hover:border-[#c5a059]/40 transition-all duration-300 hover:-translate-y-1.5">
-                        <div>
-                            <!-- Gold Circle Badge with Icon -->
-                            <div class="w-[52px] h-[52px] rounded-full bg-[#c5a059] flex items-center justify-center text-black shadow-md mb-8 group-hover:scale-110 group-hover:shadow-[0_0_20px_rgba(197,160,89,0.4)] transition-all duration-300">
-                                <svg class="w-6 h-6 stroke-black stroke-[2.2]" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                                    <rect x="5" y="2" width="14" height="20" rx="3"></rect>
-                                    <circle cx="12" cy="18" r="1" fill="black"></circle>
-                                </svg>
-                            </div>
-                            <h3 class="text-xl sm:text-[22px] font-bold text-gray-900 dark:text-white font-display mb-3 tracking-tight">
-                                Mobile App Development
-                            </h3>
-                            <p class="text-sm sm:text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-                                Building cross-platform mobile applications using Flutter and React Native, with a focus on smooth performance, responsive interfaces, and practical functionality.
-                            </p>
-                        </div>
-                    </div>
+                        <h1 class="hero-stagger font-serif text-[clamp(3rem,6.8vw,6rem)] leading-[0.98] tracking-[-0.025em] text-[#171513] dark:text-[#F2EEE7] mb-7 sm:mb-8">
+                            Building <span class="italic text-[#A63A2B] dark:text-[#DF6B52]">dependable</span> software for web &amp; mobile.
+                        </h1>
 
-                    <!-- Card 2: Frontend Development -->
-                    <div class="service-card group bg-white/80 dark:bg-[#141514]/85 backdrop-blur-xl border border-white/80 dark:border-white/10 rounded-[24px] sm:rounded-[28px] p-6 sm:p-7 md:p-8 flex flex-col justify-between shadow-md hover:shadow-2xl hover:border-black/10 dark:hover:border-[#c5a059]/40 transition-all duration-300 hover:-translate-y-1.5">
-                        <div>
-                            <!-- Gold Circle Badge with Icon -->
-                            <div class="w-[52px] h-[52px] rounded-full bg-[#c5a059] flex items-center justify-center text-black shadow-md mb-8 group-hover:scale-110 group-hover:shadow-[0_0_20px_rgba(197,160,89,0.4)] transition-all duration-300">
-                                <svg class="w-6 h-6 stroke-black stroke-[2.2]" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                                    <polyline points="16 18 22 12 16 6"></polyline>
-                                    <polyline points="8 6 2 12 8 18"></polyline>
-                                </svg>
-                            </div>
-                            <h3 class="text-xl sm:text-[22px] font-bold text-gray-900 dark:text-white font-display mb-3 tracking-tight">
-                                Frontend Development
-                            </h3>
-                            <p class="text-sm sm:text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-                                Creating modern, interactive, and responsive web experiences using React, Next.js, JavaScript, and modern styling tools.
-                            </p>
-                        </div>
-                    </div>
+                        <p class="hero-stagger text-[15px] sm:text-[17px] leading-[1.68] text-[#5E5850] dark:text-[#9C958B] max-w-[52ch] mb-9 sm:mb-10">
+                            I'm Deven Rajput. I work across Flutter, React Native, React, and Node.js to ship fast interfaces, solid APIs, and offline-ready apps that solve real everyday problems.
+                        </p>
 
-                    <!-- Card 3: Backend Development -->
-                    <div class="service-card group bg-white/80 dark:bg-[#141514]/85 backdrop-blur-xl border border-white/80 dark:border-white/10 rounded-[24px] sm:rounded-[28px] p-6 sm:p-7 md:p-8 flex flex-col justify-between shadow-md hover:shadow-2xl hover:border-black/10 dark:hover:border-[#c5a059]/40 transition-all duration-300 hover:-translate-y-1.5">
-                        <div>
-                            <!-- Gold Circle Badge with Icon -->
-                            <div class="w-[52px] h-[52px] rounded-full bg-[#c5a059] flex items-center justify-center text-black shadow-md mb-8 group-hover:scale-110 group-hover:shadow-[0_0_20px_rgba(197,160,89,0.4)] transition-all duration-300">
-                                <svg class="w-6 h-6 stroke-black stroke-[2.2]" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                                    <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
-                                    <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
-                                    <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
-                                </svg>
-                            </div>
-                            <h3 class="text-xl sm:text-[22px] font-bold text-gray-900 dark:text-white font-display mb-3 tracking-tight">
-                                Backend Development
-                            </h3>
-                            <p class="text-sm sm:text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-                                Developing server-side applications, REST APIs, authentication systems, and database integrations using Node.js, Express, Supabase, Firebase, and MongoDB.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Card 4: Problem Solving & Integration -->
-                    <div class="service-card group bg-white/80 dark:bg-[#141514]/85 backdrop-blur-xl border border-white/80 dark:border-white/10 rounded-[24px] sm:rounded-[28px] p-6 sm:p-7 md:p-8 flex flex-col justify-between shadow-md hover:shadow-2xl hover:border-black/10 dark:hover:border-[#c5a059]/40 transition-all duration-300 hover:-translate-y-1.5">
-                        <div>
-                            <!-- Gold Circle Badge with Icon -->
-                            <div class="w-[52px] h-[52px] rounded-full bg-[#c5a059] flex items-center justify-center text-black shadow-md mb-8 group-hover:scale-110 group-hover:shadow-[0_0_20px_rgba(197,160,89,0.4)] transition-all duration-300">
-                                <svg class="w-6 h-6 stroke-black stroke-[2.2]" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-                                </svg>
-                            </div>
-                            <h3 class="text-xl sm:text-[22px] font-bold text-gray-900 dark:text-white font-display mb-3 tracking-tight">
-                                Problem Solving & Integration
-                            </h3>
-                            <p class="text-sm sm:text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-                                Connecting APIs, integrating third-party services, debugging issues, and building features that make applications work seamlessly.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== PROJECTS SECTION ==================== -->
-        <section id="projects" class="w-full py-12 sm:py-16 md:py-20 px-3 sm:px-6 md:px-8">
-            <div class="max-w-[1360px] mx-auto">
-                <!-- Master Dark Projects Card Container (matching reference mockup) -->
-                <div class="projects-master-card rounded-[28px] sm:rounded-[36px] md:rounded-[46px] bg-white dark:bg-[#0c0d0c] border border-black/[0.08] dark:border-white/5 p-5 sm:p-10 md:p-14 lg:p-16 shadow-2xl relative overflow-hidden transition-all">
-                    
-                    <!-- Section Header -->
-                    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 lg:gap-12 mb-10 sm:mb-16">
-                        <div class="max-w-2xl">
-                            <h2 class="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-gray-900 dark:text-white font-display leading-[1.05] mb-4 sm:mb-6">
-                                Projects I've Built
-                            </h2>
-                            <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 font-normal leading-relaxed max-w-lg">
-                                A collection of applications and platforms I've developed, experimented with, and brought to life.
-                            </p>
-                        </div>
-                        <div class="lg:pb-2">
-                            <a href="https://github.com/bossdevhere?tab=repositories" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full border border-black/20 dark:border-white/20 text-gray-900 dark:text-white text-xs sm:text-sm font-semibold hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all duration-300 hover:scale-105 active:scale-95 group shadow-sm">
-                                <span>See More Works</span>
-                                <svg class="w-4 h-4 stroke-current transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                                    <polyline points="12 5 19 12 12 19"></polyline>
-                                </svg>
+                        <div class="hero-stagger flex flex-wrap items-center gap-4 sm:gap-6 mb-10 lg:mb-14">
+                            <a href="#projects" class="inline-flex items-center gap-2 px-6 py-3.5 bg-[#171513] dark:bg-[#F2EEE7] text-[#F5F2EC] dark:text-[#11100F] hover:bg-[#A63A2B] dark:hover:bg-[#DF6B52] text-sm font-medium rounded-sm transition-colors">
+                                <span>View selected work</span>
+                                <span aria-hidden="true">↓</span>
+                            </a>
+                            <a href="#contact" class="inline-flex items-center gap-1.5 text-sm font-medium text-[#171513] dark:text-[#F2EEE7] border-b border-[#171513]/30 dark:border-[#F2EEE7]/30 hover:border-[#A63A2B] dark:hover:border-[#DF6B52] hover:text-[#A63A2B] dark:hover:text-[#DF6B52] pb-1 transition-colors">
+                                <span>Get in touch</span>
+                                <span aria-hidden="true">↗</span>
                             </a>
                         </div>
+
+                        <!-- Quiet Social Links Row -->
+                        <div class="hero-stagger flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] text-[#5E5850] dark:text-[#9C958B]">
+                            <a href="https://github.com/bossdevhere" target="_blank" rel="noopener noreferrer" class="hover:text-[#171513] dark:hover:text-[#F2EEE7] transition-colors">GitHub ↗</a>
+                            <a href="https://www.linkedin.com/in/devenrajput/" target="_blank" rel="noopener noreferrer" class="hover:text-[#171513] dark:hover:text-[#F2EEE7] transition-colors">LinkedIn ↗</a>
+                            <a href="https://www.instagram.com/hey.im.dev/" target="_blank" rel="noopener noreferrer" class="hover:text-[#171513] dark:hover:text-[#F2EEE7] transition-colors">Instagram ↗</a>
+                            <a href="mailto:devenrajput30209@gmail.com" class="hover:text-[#171513] dark:hover:text-[#F2EEE7] transition-colors">devenrajput30209@gmail.com</a>
+                        </div>
                     </div>
 
-                    <!-- 6 Projects Grid (2 Rows of 3 Cards) -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-9">
-                        
-                        <!-- Project 1: WebsiteBuilder – AI Website Builder -->
-                        <div class="project-item group flex flex-col justify-between" data-category="web">
-                            <div class="flex flex-col">
-                                <!-- Title & Category Header (First on mobile, below image on desktop) -->
-                                <div class="order-1 md:order-2 mb-3 md:mb-2">
-                                    <h3 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white font-display tracking-tight group-hover:text-[#a37c30] dark:group-hover:text-[#c5a059] transition-colors">
-                                        WebsiteBuilder – AI Website Builder
-                                    </h3>
-                                    <p class="text-xs text-[#a37c30] dark:text-[#c5a059] font-semibold tracking-wide uppercase mt-1 font-mono">
-                                        SaaS Platform • Full Stack
-                                    </p>
-                                </div>
-
-                                <!-- Image Preview (Second on mobile, first on desktop) -->
-                                <div class="order-2 md:order-1 relative rounded-2xl overflow-hidden aspect-[4/3] bg-[#161e2e] border border-black/10 dark:border-white/10 shadow-lg mb-4">
-                                    <img src="assets/images/projects/website-builder.png" alt="WebsiteBuilder – AI Website Builder" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
-                                    <div class="absolute inset-0 bg-black/60 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-all duration-300 flex items-center justify-center gap-2.5 p-3">
-                                        <a href="https://github.com/bossdevhere/websitebuilder-frontend" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-white text-black font-semibold text-xs tracking-wide shadow-xl hover:bg-[#c5a059] transition-colors flex items-center gap-1.5">
-                                            <span>Frontend</span>
-                                            <svg class="w-3.5 h-3.5 stroke-current" viewBox="0 0 24 24" fill="none" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-                                        </a>
-                                        <a href="https://github.com/bossdevhere/websitebuilder-backend" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-white/90 text-black font-semibold text-xs tracking-wide shadow-xl hover:bg-[#c5a059] transition-colors flex items-center gap-1.5">
-                                            <span>Backend</span>
-                                            <svg class="w-3.5 h-3.5 stroke-current" viewBox="0 0 24 24" fill="none" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-                                        </a>
-                                    </div>
-                                </div>
-
-                                <!-- Description & Tags -->
-                                <div class="order-3">
-                                    <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 font-normal leading-relaxed">
-                                        An AI-powered website builder that allows users to generate websites, edit code, preview changes in real time, and download their generated projects.
-                                    </p>
-                                    <div class="flex flex-wrap gap-1.5 mt-3">
-                                        <span class="px-2 py-0.5 rounded-md bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[11px] font-mono text-gray-700 dark:text-gray-300">React</span>
-                                        <span class="px-2 py-0.5 rounded-md bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[11px] font-mono text-gray-700 dark:text-gray-300">TypeScript</span>
-                                        <span class="px-2 py-0.5 rounded-md bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[11px] font-mono text-gray-700 dark:text-gray-300">Node.js</span>
-                                        <span class="px-2 py-0.5 rounded-md bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[11px] font-mono text-gray-700 dark:text-gray-300">Express.js</span>
-                                        <span class="px-2 py-0.5 rounded-md bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[11px] font-mono text-gray-700 dark:text-gray-300">GSAP</span>
-                                        <span class="px-2 py-0.5 rounded-md bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[11px] font-mono text-gray-700 dark:text-gray-300">Vite</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 mt-4 pt-3 border-t border-black/10 dark:border-white/10 text-xs font-semibold">
-                                <a href="https://github.com/bossdevhere/websitebuilder-frontend" target="_blank" rel="noopener noreferrer" class="project-repo-btn">
-                                    <span>Frontend Repo</span>
-                                    <svg class="w-3 h-3 stroke-current" viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-                                </a>
-                                <a href="https://github.com/bossdevhere/websitebuilder-backend" target="_blank" rel="noopener noreferrer" class="project-repo-btn">
-                                    <span>Backend Repo</span>
-                                    <svg class="w-3 h-3 stroke-current" viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-                                </a>
-                            </div>
+                    <!-- Right Column: Editorial Portrait Frame -->
+                    <figure class="hero-stagger lg:col-span-5 lg:justify-self-end w-full max-w-[420px]">
+                        <div class="aspect-[4/5] w-full overflow-hidden rounded-sm bg-[#ECE8DF] dark:bg-[#191715] border border-[#171513]/10 dark:border-[#F2EEE7]/10">
+                            <img src="assets/images/about-me.jpg" alt="Portrait of Deven Rajput" class="w-full h-full object-cover object-[center_30%]">
                         </div>
+                        <figcaption class="mt-3 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.08em] text-[#5E5850] dark:text-[#9C958B]">
+                            <span>Deven Rajput</span>
+                            <span>B.Tech CSE '26 · Available</span>
+                        </figcaption>
+                    </figure>
+                </div>
 
-                        <!-- Project 2: MedLookUp -->
-                        <div class="project-item group flex flex-col justify-between" data-category="app">
-                            <div class="flex flex-col">
-                                <!-- Title & Category Header (First on mobile, below image on desktop) -->
-                                <div class="order-1 md:order-2 mb-3 md:mb-2">
-                                    <h3 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white font-display tracking-tight group-hover:text-[#a37c30] dark:group-hover:text-[#c5a059] transition-colors">
-                                        MedLookUp
-                                    </h3>
-                                    <p class="text-xs text-[#a37c30] dark:text-[#c5a059] font-semibold tracking-wide uppercase mt-1 font-mono">
-                                        Healthcare • Mobile Application
-                                    </p>
-                                </div>
-
-                                <!-- Image Preview (Second on mobile, first on desktop) -->
-                                <div class="order-2 md:order-1 relative rounded-2xl overflow-hidden aspect-[4/3] bg-[#061a14] border border-black/10 dark:border-white/10 shadow-lg mb-4">
-                                    <img src="assets/images/projects/medlookup.png" alt="MedLookUp" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
-                                    <div class="absolute inset-0 bg-black/60 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-all duration-300 flex items-center justify-center gap-3">
-                                        <a href="https://github.com/bossdevhere/MedLookUp" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full bg-white text-black font-semibold text-xs tracking-wide shadow-xl hover:bg-[#c5a059] transition-colors flex items-center gap-1.5">
-                                            <span>View Code</span>
-                                            <svg class="w-3.5 h-3.5 stroke-current" viewBox="0 0 24 24" fill="none" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-                                        </a>
-                                    </div>
-                                </div>
-
-                                <!-- Description & Tags -->
-                                <div class="order-3">
-                                    <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 font-normal leading-relaxed">
-                                        A Flutter-based medicine lookup application powered by the OpenFDA Drug Label API. Features medicine search, detailed drug information, local caching, offline support, and error handling.
-                                    </p>
-                                    <div class="flex flex-wrap gap-1.5 mt-3">
-                                        <span class="px-2 py-0.5 rounded-md bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[11px] font-mono text-gray-700 dark:text-gray-300">Flutter</span>
-                                        <span class="px-2 py-0.5 rounded-md bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[11px] font-mono text-gray-700 dark:text-gray-300">Dart</span>
-                                        <span class="px-2 py-0.5 rounded-md bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[11px] font-mono text-gray-700 dark:text-gray-300">OpenFDA API</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 mt-4 pt-3 border-t border-black/10 dark:border-white/10 text-xs font-semibold">
-                                <a href="https://github.com/bossdevhere/MedLookUp" target="_blank" rel="noopener noreferrer" class="project-repo-btn">
-                                    <span>GitHub Repo</span>
-                                    <svg class="w-3 h-3 stroke-current" viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-                                </a>
-                            </div>
-                        </div>
-
-                        <!-- Project 3: Finey -->
-                        <div class="project-item project-item-extra group hidden md:flex flex-col justify-between" data-category="app">
-                            <div class="flex flex-col">
-                                <!-- Title & Category Header (First on mobile, below image on desktop) -->
-                                <div class="order-1 md:order-2 mb-3 md:mb-2">
-                                    <h3 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white font-display tracking-tight group-hover:text-[#a37c30] dark:group-hover:text-[#c5a059] transition-colors">
-                                        Finey
-                                    </h3>
-                                    <p class="text-xs text-[#a37c30] dark:text-[#c5a059] font-semibold tracking-wide uppercase mt-1 font-mono">
-                                        Finance & Productivity • Mobile Application
-                                    </p>
-                                </div>
-
-                                <!-- Image Preview (Second on mobile, first on desktop) -->
-                                <div class="order-2 md:order-1 relative rounded-2xl overflow-hidden aspect-[4/3] bg-[#0b0c0b] border border-black/10 dark:border-white/10 shadow-lg mb-4 flex items-center justify-center">
-                                    <img src="assets/images/projects/finey-mobile.png" alt="Finey" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
-                                    <div class="absolute inset-0 bg-black/60 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-all duration-300 flex items-center justify-center gap-3">
-                                        <a href="https://github.com/bossdevhere/Finey" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full bg-white text-black font-semibold text-xs tracking-wide shadow-xl hover:bg-[#c5a059] transition-colors flex items-center gap-1.5">
-                                            <span>View Code</span>
-                                            <svg class="w-3.5 h-3.5 stroke-current" viewBox="0 0 24 24" fill="none" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-                                        </a>
-                                    </div>
-                                </div>
-
-                                <!-- Description & Tags -->
-                                <div class="order-3">
-                                    <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 font-normal leading-relaxed">
-                                        An offline-first personal productivity application that combines expense tracking, notes, task management, reminders, and a calculator in one simple interface.
-                                    </p>
-                                    <div class="flex flex-wrap gap-1.5 mt-3">
-                                        <span class="px-2 py-0.5 rounded-md bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[11px] font-mono text-gray-700 dark:text-gray-300">Flutter</span>
-                                        <span class="px-2 py-0.5 rounded-md bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[11px] font-mono text-gray-700 dark:text-gray-300">Dart</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 mt-4 pt-3 border-t border-black/10 dark:border-white/10 text-xs font-semibold">
-                                <a href="https://github.com/bossdevhere/Finey" target="_blank" rel="noopener noreferrer" class="project-repo-btn">
-                                    <span>GitHub Repo</span>
-                                    <svg class="w-3 h-3 stroke-current" viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-                                </a>
-                            </div>
-                        </div>
-
-                        <!-- Project 4: Skippr -->
-                        <div class="project-item project-item-extra group hidden md:flex flex-col justify-between" data-category="app">
-                            <div class="flex flex-col">
-                                <!-- Title & Category Header (First on mobile, below image on desktop) -->
-                                <div class="order-1 md:order-2 mb-3 md:mb-2">
-                                    <h3 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white font-display tracking-tight group-hover:text-[#a37c30] dark:group-hover:text-[#c5a059] transition-colors">
-                                        Skippr
-                                    </h3>
-                                    <p class="text-xs text-[#a37c30] dark:text-[#c5a059] font-semibold tracking-wide uppercase mt-1 font-mono">
-                                        Service Booking • Full Stack Mobile Application
-                                    </p>
-                                </div>
-
-                                <!-- Image Preview (Second on mobile, first on desktop) -->
-                                <div class="order-2 md:order-1 relative rounded-2xl overflow-hidden aspect-[4/3] bg-[#0d1117] border border-black/10 dark:border-white/10 shadow-lg mb-4 flex items-center justify-center">
-                                    <img src="assets/images/projects/skippr.png" alt="Skippr" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
-                                    <div class="absolute inset-0 bg-black/60 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-all duration-300 flex items-center justify-center gap-2.5 p-3">
-                                        <a href="https://github.com/bossdevhere/skippr-frontend" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-white text-black font-semibold text-xs tracking-wide shadow-xl hover:bg-[#c5a059] transition-colors flex items-center gap-1.5">
-                                            <span>Frontend</span>
-                                            <svg class="w-3.5 h-3.5 stroke-current" viewBox="0 0 24 24" fill="none" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-                                        </a>
-                                        <a href="https://github.com/bossdevhere/skippr-backend" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-white/90 text-black font-semibold text-xs tracking-wide shadow-xl hover:bg-[#c5a059] transition-colors flex items-center gap-1.5">
-                                            <span>Backend</span>
-                                            <svg class="w-3.5 h-3.5 stroke-current" viewBox="0 0 24 24" fill="none" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-                                        </a>
-                                    </div>
-                                </div>
-
-                                <!-- Description & Tags -->
-                                <div class="order-3">
-                                    <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 font-normal leading-relaxed">
-                                        A service-booking platform designed for residential communities, allowing users to access everyday services through a single application. Worked on mobile application development, backend integration, and payment gateway integration.
-                                    </p>
-                                    <div class="flex flex-wrap gap-1.5 mt-3">
-                                        <span class="px-2 py-0.5 rounded-md bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[11px] font-mono text-gray-700 dark:text-gray-300">React Native</span>
-                                        <span class="px-2 py-0.5 rounded-md bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[11px] font-mono text-gray-700 dark:text-gray-300">Expo</span>
-                                        <span class="px-2 py-0.5 rounded-md bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[11px] font-mono text-gray-700 dark:text-gray-300">JavaScript</span>
-                                        <span class="px-2 py-0.5 rounded-md bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[11px] font-mono text-gray-700 dark:text-gray-300">Node.js</span>
-                                        <span class="px-2 py-0.5 rounded-md bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[11px] font-mono text-gray-700 dark:text-gray-300">Supabase</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 mt-4 pt-3 border-t border-black/10 dark:border-white/10 text-xs font-semibold">
-                                <a href="https://github.com/bossdevhere/skippr-frontend" target="_blank" rel="noopener noreferrer" class="project-repo-btn">
-                                    <span>Frontend Repo</span>
-                                    <svg class="w-3 h-3 stroke-current" viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-                                </a>
-                                <a href="https://github.com/bossdevhere/skippr-backend" target="_blank" rel="noopener noreferrer" class="project-repo-btn">
-                                    <span>Backend Repo</span>
-                                    <svg class="w-3 h-3 stroke-current" viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-                                </a>
-                            </div>
-                        </div>
-
-                        <!-- Project 5: Chat WebApp -->
-                        <div class="project-item project-item-extra group hidden md:flex flex-col justify-between" data-category="web">
-                            <div class="flex flex-col">
-                                <!-- Title & Category Header (First on mobile, below image on desktop) -->
-                                <div class="order-1 md:order-2 mb-3 md:mb-2">
-                                    <h3 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white font-display tracking-tight group-hover:text-[#a37c30] dark:group-hover:text-[#c5a059] transition-colors">
-                                        Chat WebApp
-                                    </h3>
-                                    <p class="text-xs text-[#a37c30] dark:text-[#c5a059] font-semibold tracking-wide uppercase mt-1 font-mono">
-                                        Communication • Full Stack Web Application
-                                    </p>
-                                </div>
-
-                                <!-- Image Preview (Second on mobile, first on desktop) -->
-                                <div class="order-2 md:order-1 relative rounded-2xl overflow-hidden aspect-[4/3] bg-[#0f0f12] border border-black/10 dark:border-white/10 shadow-lg mb-4">
-                                    <img src="assets/images/projects/chat-webapp.png" alt="Chat WebApp" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
-                                    <div class="absolute inset-0 bg-black/60 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-all duration-300 flex items-center justify-center gap-3">
-                                        <a href="https://github.com/bossdevhere/chat-webapp" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full bg-white text-black font-semibold text-xs tracking-wide shadow-xl hover:bg-[#c5a059] transition-colors flex items-center gap-1.5">
-                                            <span>View Code</span>
-                                            <svg class="w-3.5 h-3.5 stroke-current" viewBox="0 0 24 24" fill="none" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-                                        </a>
-                                    </div>
-                                </div>
-
-                                <!-- Description & Tags -->
-                                <div class="order-3">
-                                    <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 font-normal leading-relaxed">
-                                        A full-stack real-time chat application featuring a responsive interface and backend integration for seamless online communication.
-                                    </p>
-                                    <div class="flex flex-wrap gap-1.5 mt-3">
-                                        <span class="px-2 py-0.5 rounded-md bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[11px] font-mono text-gray-700 dark:text-gray-300">JavaScript</span>
-                                        <span class="px-2 py-0.5 rounded-md bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[11px] font-mono text-gray-700 dark:text-gray-300">HTML</span>
-                                        <span class="px-2 py-0.5 rounded-md bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[11px] font-mono text-gray-700 dark:text-gray-300">CSS</span>
-                                        <span class="px-2 py-0.5 rounded-md bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[11px] font-mono text-gray-700 dark:text-gray-300">Backend Integration</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 mt-4 pt-3 border-t border-black/10 dark:border-white/10 text-xs font-semibold">
-                                <a href="https://github.com/bossdevhere/chat-webapp" target="_blank" rel="noopener noreferrer" class="project-repo-btn">
-                                    <span>GitHub Repo</span>
-                                    <svg class="w-3 h-3 stroke-current" viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-                                </a>
-                            </div>
-                        </div>
-
-                        <!-- Project 6: Story Buddy -->
-                        <div class="project-item project-item-extra group hidden md:flex flex-col justify-between" data-category="app">
-                            <div class="flex flex-col">
-                                <!-- Title & Category Header (First on mobile, below image on desktop) -->
-                                <div class="order-1 md:order-2 mb-3 md:mb-2">
-                                    <h3 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white font-display tracking-tight group-hover:text-[#a37c30] dark:group-hover:text-[#c5a059] transition-colors">
-                                        Story Buddy
-                                    </h3>
-                                    <p class="text-xs text-[#a37c30] dark:text-[#c5a059] font-semibold tracking-wide uppercase mt-1 font-mono">
-                                        EdTech • Mobile Application
-                                    </p>
-                                </div>
-
-                                <!-- Image Preview (Second on mobile, first on desktop) -->
-                                <div class="order-2 md:order-1 relative rounded-2xl overflow-hidden aspect-[4/3] bg-[#1c1427] border border-black/10 dark:border-white/10 shadow-lg mb-4">
-                                    <img src="assets/images/projects/story-buddy.png" alt="Story Buddy" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
-                                    <div class="absolute inset-0 bg-black/60 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-all duration-300 flex items-center justify-center gap-3">
-                                        <a href="https://github.com/bossdevhere/story-buddy" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full bg-white text-black font-semibold text-xs tracking-wide shadow-xl hover:bg-[#c5a059] transition-colors flex items-center gap-1.5">
-                                            <span>View Code</span>
-                                            <svg class="w-3.5 h-3.5 stroke-current" viewBox="0 0 24 24" fill="none" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-                                        </a>
-                                    </div>
-                                </div>
-
-                                <!-- Description & Tags -->
-                                <div class="order-3">
-                                    <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 font-normal leading-relaxed">
-                                        An interactive storytelling application designed for children, featuring audio narration, simple quizzes, and engaging learning activities to make reading more enjoyable.
-                                    </p>
-                                    <div class="flex flex-wrap gap-1.5 mt-3">
-                                        <span class="px-2 py-0.5 rounded-md bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[11px] font-mono text-gray-700 dark:text-gray-300">Flutter</span>
-                                        <span class="px-2 py-0.5 rounded-md bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[11px] font-mono text-gray-700 dark:text-gray-300">Dart</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 mt-4 pt-3 border-t border-black/10 dark:border-white/10 text-xs font-semibold">
-                                <a href="https://github.com/bossdevhere/story-buddy" target="_blank" rel="noopener noreferrer" class="project-repo-btn">
-                                    <span>GitHub Repo</span>
-                                    <svg class="w-3 h-3 stroke-current" viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-                                </a>
-                            </div>
-                        </div>
-
+                <!-- Minimal Fact Ledger along the bottom -->
+                <div class="hero-stagger mt-14 sm:mt-16 pt-6 border-t border-[#171513]/12 dark:border-[#F2EEE7]/12 grid grid-cols-2 sm:grid-cols-4 gap-6">
+                    <div>
+                        <p class="font-mono text-[11px] uppercase tracking-[0.1em] text-[#5E5850] dark:text-[#9C958B] mb-1">Experience</p>
+                        <p class="text-[15px] font-medium text-[#171513] dark:text-[#F2EEE7]">2 Internships · 0.5+ yrs</p>
                     </div>
-
-                    <!-- Mobile "View All Projects" Toggle Button (Only visible on mobile) -->
-                    <div class="flex justify-center mt-8 md:hidden">
-                        <button id="view-all-projects-btn" type="button" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 active:scale-95 border border-black/15 dark:border-white/20 text-gray-900 dark:text-white text-xs sm:text-sm font-semibold tracking-wide transition-all shadow-md cursor-pointer">
-                            <span id="view-all-projects-text">View All Projects (6)</span>
-                            <svg id="view-all-projects-icon" class="w-4 h-4 stroke-current transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                <polyline points="6 9 12 15 18 9"></polyline>
-                            </svg>
-                        </button>
+                    <div>
+                        <p class="font-mono text-[11px] uppercase tracking-[0.1em] text-[#5E5850] dark:text-[#9C958B] mb-1">Output</p>
+                        <p class="text-[15px] font-medium text-[#171513] dark:text-[#F2EEE7]">30+ GitHub Repositories</p>
                     </div>
-
+                    <div>
+                        <p class="font-mono text-[11px] uppercase tracking-[0.1em] text-[#5E5850] dark:text-[#9C958B] mb-1">Primary Stack</p>
+                        <p class="text-[15px] font-medium text-[#171513] dark:text-[#F2EEE7]">Flutter · React Native · Node</p>
+                    </div>
+                    <div>
+                        <p class="font-mono text-[11px] uppercase tracking-[0.1em] text-[#5E5850] dark:text-[#9C958B] mb-1">Status</p>
+                        <p class="text-[15px] font-medium text-[#A63A2B] dark:text-[#DF6B52]">Open to roles &amp; freelance</p>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- ==================== EXPERIENCE & EDUCATION (QUALIFICATIONS) SECTION ==================== -->
-        <section id="qualifications" class="w-full py-14 sm:py-20 md:py-24 px-3 sm:px-6 md:px-8">
-            <div class="max-w-[1360px] mx-auto">
-                <div class="rounded-[28px] sm:rounded-[36px] md:rounded-[46px] bg-white dark:bg-[#0c0d0c] border border-black/[0.08] dark:border-white/5 p-6 sm:p-10 md:p-14 lg:p-16 shadow-2xl relative overflow-hidden transition-all">
-                    
-                    <!-- Ambient gold atmospheric glow highlights -->
-                    <div class="absolute -top-32 -right-32 w-96 h-96 bg-[#c5a059]/5 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
-                    <div class="absolute -bottom-32 -left-32 w-96 h-96 bg-[#c5a059]/5 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+        <!-- ==================== SELECTED WORK / PROJECTS ==================== -->
+        <section id="projects" class="py-20 sm:py-24 lg:py-28 px-5 sm:px-8 lg:px-12 border-t border-[#171513]/12 dark:border-[#F2EEE7]/12">
+            <div class="max-w-[1280px] mx-auto">
+                <!-- Section Header -->
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14 sm:mb-16">
+                    <div>
+                        <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-[#A63A2B] dark:text-[#DF6B52] mb-3">01 / Selected Work</p>
+                        <h2 class="font-serif text-4xl sm:text-5xl lg:text-[56px] leading-[1.02] tracking-[-0.02em] text-[#171513] dark:text-[#F2EEE7]">
+                            Projects I've <span class="italic">built</span>
+                        </h2>
+                    </div>
+                    <a href="https://github.com/bossdevhere?tab=repositories" target="_blank" rel="noopener noreferrer" class="self-start sm:self-auto inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.08em] text-[#5E5850] dark:text-[#9C958B] hover:text-[#A63A2B] dark:hover:text-[#DF6B52] border-b border-current pb-1 transition-colors">
+                        <span>All repositories</span>
+                        <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
 
-                    <!-- Section Header -->
-                    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 lg:gap-12 mb-12 sm:mb-16 relative z-10">
-                        <div>
-                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#c5a059]/10 border border-[#c5a059]/30 text-[#a37c30] dark:text-[#c5a059] font-mono text-xs uppercase tracking-[0.2em] mb-4">
-                                <i data-lucide="briefcase" class="w-3.5 h-3.5"></i>
-                                <span>Career Journey & Credentials</span>
-                            </div>
-                            <h2 class="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-gray-900 dark:text-white font-display leading-[1.08]">
-                                Experience & <span class="text-[#a37c30] dark:text-[#c5a059]">Education</span>
-                            </h2>
+                <!-- Lead Featured Project (Asymmetric 12-Col Split) -->
+                <article class="project-item reveal-item group grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center pb-14 sm:pb-16 mb-14 sm:mb-16 border-b border-[#171513]/12 dark:border-[#F2EEE7]/12">
+                    <div class="lg:col-span-7 overflow-hidden rounded-sm bg-[#ECE8DF] dark:bg-[#191715] border border-[#171513]/10 dark:border-[#F2EEE7]/10 aspect-[4/3]">
+                        <img src="assets/images/projects/website-builder.png" alt="WebsiteBuilder — AI Website Builder" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]">
+                    </div>
+                    <div class="lg:col-span-5 flex flex-col">
+                        <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.1em] text-[#5E5850] dark:text-[#9C958B] mb-4">
+                            <span class="text-[#A63A2B] dark:text-[#DF6B52]">01 — Featured</span>
+                            <span>SaaS · Full Stack</span>
                         </div>
-                        <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 font-normal leading-relaxed max-w-md">
-                            My professional internships, production application roles, academic foundations, and technical certifications.
+                        <h3 class="font-serif text-3xl sm:text-4xl leading-[1.08] tracking-[-0.015em] text-[#171513] dark:text-[#F2EEE7] mb-4">
+                            WebsiteBuilder
+                        </h3>
+                        <p class="text-[15px] leading-[1.68] text-[#5E5850] dark:text-[#9C958B] mb-6">
+                            An AI-powered website builder where users generate full sites from prompts, edit the code directly, preview updates live, and export their project files.
+                        </p>
+                        <p class="font-mono text-[11.5px] leading-relaxed text-[#5E5850] dark:text-[#9C958B] mb-7">
+                            React · TypeScript · Node.js · Express · GSAP · Vite
+                        </p>
+                        <div class="flex flex-wrap items-center gap-5 text-[13px] font-medium">
+                            <a href="https://github.com/bossdevhere/websitebuilder-frontend" target="_blank" rel="noopener noreferrer" class="project-text-link">Frontend source ↗</a>
+                            <a href="https://github.com/bossdevhere/websitebuilder-backend" target="_blank" rel="noopener noreferrer" class="project-text-link">Backend source ↗</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Remaining Projects: Crisp 2-Column Editorial Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 lg:gap-x-12 gap-y-14 sm:gap-y-16">
+
+                    <!-- Project 2: MedLookUp -->
+                    <article class="project-item reveal-item group flex flex-col">
+                        <div class="overflow-hidden rounded-sm bg-[#ECE8DF] dark:bg-[#191715] border border-[#171513]/10 dark:border-[#F2EEE7]/10 aspect-[4/3] mb-5">
+                            <img src="assets/images/projects/medlookup.png" alt="MedLookUp mobile application" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]">
+                        </div>
+                        <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.1em] text-[#5E5850] dark:text-[#9C958B] mb-2">
+                            <span>02</span>
+                            <span>Healthcare · Mobile</span>
+                        </div>
+                        <h3 class="font-serif text-[28px] sm:text-[32px] leading-[1.1] tracking-[-0.015em] text-[#171513] dark:text-[#F2EEE7] mb-2.5">
+                            MedLookUp
+                        </h3>
+                        <p class="text-[14.5px] leading-[1.65] text-[#5E5850] dark:text-[#9C958B] mb-4">
+                            Flutter medicine lookup app backed by the OpenFDA Drug Label API, complete with detailed drug monographs, local caching, offline support, and graceful error handling.
+                        </p>
+                        <div class="mt-auto pt-4 border-t border-[#171513]/10 dark:border-[#F2EEE7]/10 flex flex-wrap items-center justify-between gap-3">
+                            <span class="font-mono text-[11px] text-[#5E5850] dark:text-[#9C958B]">Flutter · Dart · OpenFDA API</span>
+                            <a href="https://github.com/bossdevhere/MedLookUp" target="_blank" rel="noopener noreferrer" class="project-text-link text-[13px] font-medium">Source ↗</a>
+                        </div>
+                    </article>
+
+                    <!-- Project 3: Skippr -->
+                    <article class="project-item project-item-extra reveal-item group hidden md:flex flex-col">
+                        <div class="overflow-hidden rounded-sm bg-[#ECE8DF] dark:bg-[#191715] border border-[#171513]/10 dark:border-[#F2EEE7]/10 aspect-[4/3] mb-5">
+                            <img src="assets/images/projects/skippr.png" alt="Skippr service booking platform" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]">
+                        </div>
+                        <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.1em] text-[#5E5850] dark:text-[#9C958B] mb-2">
+                            <span>03</span>
+                            <span>Services · Full Stack</span>
+                        </div>
+                        <h3 class="font-serif text-[28px] sm:text-[32px] leading-[1.1] tracking-[-0.015em] text-[#171513] dark:text-[#F2EEE7] mb-2.5">
+                            Skippr
+                        </h3>
+                        <p class="text-[14.5px] leading-[1.65] text-[#5E5850] dark:text-[#9C958B] mb-4">
+                            Service-booking platform built for residential communities so residents can schedule everyday services in one app, including backend APIs and payment gateway integration.
+                        </p>
+                        <div class="mt-auto pt-4 border-t border-[#171513]/10 dark:border-[#F2EEE7]/10 flex flex-wrap items-center justify-between gap-3">
+                            <span class="font-mono text-[11px] text-[#5E5850] dark:text-[#9C958B]">React Native · Expo · Node · Supabase</span>
+                            <div class="flex items-center gap-4 text-[13px] font-medium">
+                                <a href="https://github.com/bossdevhere/skippr-frontend" target="_blank" rel="noopener noreferrer" class="project-text-link">Frontend ↗</a>
+                                <a href="https://github.com/bossdevhere/skippr-backend" target="_blank" rel="noopener noreferrer" class="project-text-link">Backend ↗</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 4: Finey -->
+                    <article class="project-item project-item-extra reveal-item group hidden md:flex flex-col">
+                        <div class="overflow-hidden rounded-sm bg-[#ECE8DF] dark:bg-[#191715] border border-[#171513]/10 dark:border-[#F2EEE7]/10 aspect-[4/3] mb-5">
+                            <img src="assets/images/projects/finey-mobile.png" alt="Finey personal productivity app" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]">
+                        </div>
+                        <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.1em] text-[#5E5850] dark:text-[#9C958B] mb-2">
+                            <span>04</span>
+                            <span>Finance &amp; Utility · Mobile</span>
+                        </div>
+                        <h3 class="font-serif text-[28px] sm:text-[32px] leading-[1.1] tracking-[-0.015em] text-[#171513] dark:text-[#F2EEE7] mb-2.5">
+                            Finey
+                        </h3>
+                        <p class="text-[14.5px] leading-[1.65] text-[#5E5850] dark:text-[#9C958B] mb-4">
+                            Offline-first productivity app combining expense tracking, notes, tasks, reminders, and a calculator in a calm, single-screen interface.
+                        </p>
+                        <div class="mt-auto pt-4 border-t border-[#171513]/10 dark:border-[#F2EEE7]/10 flex flex-wrap items-center justify-between gap-3">
+                            <span class="font-mono text-[11px] text-[#5E5850] dark:text-[#9C958B]">Flutter · Dart</span>
+                            <a href="https://github.com/bossdevhere/Finey" target="_blank" rel="noopener noreferrer" class="project-text-link text-[13px] font-medium">Source ↗</a>
+                        </div>
+                    </article>
+
+                    <!-- Project 5: Chat WebApp -->
+                    <article class="project-item project-item-extra reveal-item group hidden md:flex flex-col">
+                        <div class="overflow-hidden rounded-sm bg-[#ECE8DF] dark:bg-[#191715] border border-[#171513]/10 dark:border-[#F2EEE7]/10 aspect-[4/3] mb-5">
+                            <img src="assets/images/projects/chat-webapp.png" alt="Chat WebApp real-time messaging" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]">
+                        </div>
+                        <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.1em] text-[#5E5850] dark:text-[#9C958B] mb-2">
+                            <span>05</span>
+                            <span>Messaging · Web</span>
+                        </div>
+                        <h3 class="font-serif text-[28px] sm:text-[32px] leading-[1.1] tracking-[-0.015em] text-[#171513] dark:text-[#F2EEE7] mb-2.5">
+                            Chat WebApp
+                        </h3>
+                        <p class="text-[14.5px] leading-[1.65] text-[#5E5850] dark:text-[#9C958B] mb-4">
+                            Real-time web messaging application with a clean responsive layout and live backend synchronization for straightforward online communication.
+                        </p>
+                        <div class="mt-auto pt-4 border-t border-[#171513]/10 dark:border-[#F2EEE7]/10 flex flex-wrap items-center justify-between gap-3">
+                            <span class="font-mono text-[11px] text-[#5E5850] dark:text-[#9C958B]">JavaScript · HTML · CSS · Backend</span>
+                            <a href="https://github.com/bossdevhere/chat-webapp" target="_blank" rel="noopener noreferrer" class="project-text-link text-[13px] font-medium">Source ↗</a>
+                        </div>
+                    </article>
+
+                    <!-- Project 6: Story Buddy (Wide Closing Row so 2-col grid has no orphan slot) -->
+                    <article class="project-item project-item-extra reveal-item group hidden md:flex flex-col md:flex-row md:items-center gap-6 md:gap-10 md:col-span-2 pt-8 border-t border-[#171513]/12 dark:border-[#F2EEE7]/12">
+                        <div class="overflow-hidden rounded-sm bg-[#ECE8DF] dark:bg-[#191715] border border-[#171513]/10 dark:border-[#F2EEE7]/10 aspect-[4/3] w-full md:w-[48%] shrink-0">
+                            <img src="assets/images/projects/story-buddy.png" alt="Story Buddy kids reading app" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]">
+                        </div>
+                        <div class="flex flex-col flex-1">
+                            <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.1em] text-[#5E5850] dark:text-[#9C958B] mb-2">
+                                <span>06</span>
+                                <span>EdTech · Mobile</span>
+                            </div>
+                            <h3 class="font-serif text-[28px] sm:text-[32px] leading-[1.1] tracking-[-0.015em] text-[#171513] dark:text-[#F2EEE7] mb-2.5">
+                                Story Buddy
+                            </h3>
+                            <p class="text-[14.5px] leading-[1.65] text-[#5E5850] dark:text-[#9C958B] mb-5 max-w-[46ch]">
+                                Interactive storytelling app designed for children with audio narration, bite-sized quizzes, and playful reading activities.
+                            </p>
+                            <div class="pt-4 border-t border-[#171513]/10 dark:border-[#F2EEE7]/10 flex flex-wrap items-center justify-between gap-3">
+                                <span class="font-mono text-[11px] text-[#5E5850] dark:text-[#9C958B]">Flutter · Dart</span>
+                                <a href="https://github.com/bossdevhere/story-buddy" target="_blank" rel="noopener noreferrer" class="project-text-link text-[13px] font-medium">Source ↗</a>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+
+                <!-- Mobile Expand Toggle -->
+                <div class="mt-10 flex justify-center md:hidden">
+                    <button id="view-all-projects-btn" type="button" class="inline-flex items-center gap-2 px-5 py-3 border border-[#171513]/20 dark:border-[#F2EEE7]/20 text-[13px] font-medium text-[#171513] dark:text-[#F2EEE7] rounded-sm cursor-pointer">
+                        <span id="view-all-projects-text">View All Projects (6)</span>
+                        <svg id="view-all-projects-icon" class="w-4 h-4 stroke-current transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== ABOUT & CAPABILITIES ==================== -->
+        <section id="about" class="py-20 sm:py-24 lg:py-28 px-5 sm:px-8 lg:px-12 border-t border-[#171513]/12 dark:border-[#F2EEE7]/12">
+            <div class="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+                <!-- Left Column -->
+                <div class="lg:col-span-5 reveal-item">
+                    <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-[#A63A2B] dark:text-[#DF6B52] mb-3">02 / About</p>
+                    <h2 class="font-serif text-4xl sm:text-5xl leading-[1.06] tracking-[-0.02em] text-[#171513] dark:text-[#F2EEE7] mb-6">
+                        Hands-on from interface to <span class="italic">database.</span>
+                    </h2>
+                    <div class="space-y-4 text-[15px] leading-[1.72] text-[#5E5850] dark:text-[#9C958B]">
+                        <p>
+                            I enjoy working across the full stack — sketching out clear user flows, building responsive frontend and mobile views, wiring up REST APIs, and making sure the backend stays dependable when things go offline.
+                        </p>
+                        <p>
+                            Most of my work lives at the intersection of cross-platform mobile apps (Flutter, React Native) and modern web platforms (React, Node.js, Supabase, Firebase). I learn fastest by shipping real products, reading failures carefully, and simplifying until only the useful parts remain.
                         </p>
                     </div>
+                </div>
 
-                    <!-- 2-Column Responsive Layout: Left (Experience), Right (Education & Certifications) -->
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-12 items-start relative z-10">
-                        
-                        <!-- Left Column: Work Experience (lg:col-span-7) -->
-                        <div class="lg:col-span-7 flex flex-col space-y-6">
-                            <div class="flex items-center gap-3 pb-3 border-b border-black/10 dark:border-white/10">
-                                <div class="w-9 h-9 rounded-xl bg-[#c5a059]/15 border border-[#c5a059]/30 flex items-center justify-center text-[#c5a059]">
-                                    <i data-lucide="briefcase" class="w-4 h-4"></i>
-                                </div>
-                                <div>
-                                    <h3 class="text-lg font-bold text-gray-900 dark:text-white font-display tracking-wide">Work Experience</h3>
-                                    <span class="text-xs font-mono text-gray-500 dark:text-gray-400 uppercase tracking-wider">Internships & Professional Roles</span>
-                                </div>
-                            </div>
-
-                            <!-- Experience Item 1: SUAS Enterprise -->
-                            <div class="group relative rounded-2xl sm:rounded-3xl bg-[#f9f8f5] dark:bg-[#141514] border border-black/[0.08] dark:border-white/10 hover:border-[#a37c30]/50 dark:hover:border-[#c5a059]/40 p-6 sm:p-7 transition-all duration-300 hover:shadow-lg">
-                                <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
-                                    <div>
-                                        <span class="text-[11px] font-mono uppercase tracking-[0.2em] text-[#a37c30] dark:text-gray-400 font-semibold block mb-1">Completed</span>
-                                        <h4 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white font-display group-hover:text-[#a37c30] dark:group-hover:text-[#c5a059] transition-colors">
-                                            Full Stack Intern
-                                        </h4>
-                                        <p class="text-sm font-medium text-gray-700 dark:text-gray-300 mt-0.5">SUAS Enterprise Pvt. Ltd.</p>
-                                    </div>
-                                    <span class="px-3.5 py-1.5 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-xs font-mono text-gray-700 dark:text-gray-300 tracking-wider">
-                                        JUN 2026 – OCT 2026
-                                    </span>
-                                </div>
-
-                                <ul class="space-y-2.5 text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-5">
-                                    <li class="flex items-start gap-2.5">
-                                        <span class="text-[#c5a059] mt-1 shrink-0">✦</span>
-                                        <span>Developing a full-stack platform for societies and communities using React Native, Expo, Node.js, and Supabase.</span>
-                                    </li>
-                                    <li class="flex items-start gap-2.5">
-                                        <span class="text-[#c5a059] mt-1 shrink-0">✦</span>
-                                        <span>Building responsive mobile and web (PWA) applications, integrating REST APIs, and collaborating using Git &amp; GitHub.</span>
-                                    </li>
-                                </ul>
-
-                                <div class="flex flex-wrap gap-2 pt-4 border-t border-black/5 dark:border-white/5">
-                                    <span class="px-2.5 py-1 rounded-lg bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[11px] font-mono text-gray-700 dark:text-gray-300">React Native</span>
-                                    <span class="px-2.5 py-1 rounded-lg bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[11px] font-mono text-gray-700 dark:text-gray-300">Expo</span>
-                                    <span class="px-2.5 py-1 rounded-lg bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[11px] font-mono text-gray-700 dark:text-gray-300">Node.js</span>
-                                    <span class="px-2.5 py-1 rounded-lg bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[11px] font-mono text-gray-700 dark:text-gray-300">Supabase</span>
-                                    <span class="px-2.5 py-1 rounded-lg bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[11px] font-mono text-gray-700 dark:text-gray-300">REST APIs</span>
-                                    <span class="px-2.5 py-1 rounded-lg bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[11px] font-mono text-gray-700 dark:text-gray-300">Git &amp; GitHub</span>
-                                </div>
-                            </div>
-
-                            <!-- Experience Item 2: Braincell Infotech -->
-                            <div class="group relative rounded-2xl sm:rounded-3xl bg-[#f9f8f5] dark:bg-[#141514] border border-black/[0.08] dark:border-white/10 hover:border-[#a37c30]/50 dark:hover:border-[#c5a059]/40 p-6 sm:p-7 transition-all duration-300 hover:shadow-lg">
-                                <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
-                                    <div>
-                                        <span class="text-[11px] font-mono uppercase tracking-[0.2em] text-[#a37c30] dark:text-gray-400 font-semibold block mb-1">Completed</span>
-                                        <h4 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white font-display group-hover:text-[#a37c30] dark:group-hover:text-[#c5a059] transition-colors">
-                                            Flutter Development Intern
-                                        </h4>
-                                        <p class="text-sm font-medium text-gray-700 dark:text-gray-300 mt-0.5">Braincell Infotech Pvt. Ltd.</p>
-                                    </div>
-                                    <span class="px-3.5 py-1.5 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-xs font-mono text-gray-700 dark:text-gray-300 tracking-wider">
-                                        NOV 2025 – DEC 2025
-                                    </span>
-                                </div>
-
-                                <ul class="space-y-2.5 text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-5">
-                                    <li class="flex items-start gap-2.5">
-                                        <span class="text-[#c5a059] mt-1 shrink-0">✦</span>
-                                        <span>Developed cross-platform mobile applications using Flutter and Dart, building responsive UIs and integrating REST APIs.</span>
-                                    </li>
-                                    <li class="flex items-start gap-2.5">
-                                        <span class="text-[#c5a059] mt-1 shrink-0">✦</span>
-                                        <span>Collaborated with the development team using Git &amp; GitHub while debugging, testing, and optimizing app performance.</span>
-                                    </li>
-                                </ul>
-
-                                <div class="flex flex-wrap gap-2 pt-4 border-t border-black/5 dark:border-white/5">
-                                    <span class="px-2.5 py-1 rounded-lg bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[11px] font-mono text-gray-700 dark:text-gray-300">Flutter</span>
-                                    <span class="px-2.5 py-1 rounded-lg bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[11px] font-mono text-gray-700 dark:text-gray-300">Dart</span>
-                                    <span class="px-2.5 py-1 rounded-lg bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[11px] font-mono text-gray-700 dark:text-gray-300">Clean Architecture</span>
-                                    <span class="px-2.5 py-1 rounded-lg bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[11px] font-mono text-gray-700 dark:text-gray-300">State Management</span>
-                                    <span class="px-2.5 py-1 rounded-lg bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[11px] font-mono text-gray-700 dark:text-gray-300">REST APIs</span>
-                                </div>
-                            </div>
+                <!-- Right Column: Capabilities Ledger (replaces generic icon cards) -->
+                <div class="lg:col-span-7 reveal-item">
+                    <div class="border-t border-[#171513]/15 dark:border-[#F2EEE7]/15 divide-y divide-[#171513]/12 dark:divide-[#F2EEE7]/12">
+                        <div class="py-6 sm:py-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline">
+                            <span class="sm:col-span-1 font-mono text-[11px] text-[#A63A2B] dark:text-[#DF6B52]">01</span>
+                            <h3 class="sm:col-span-4 text-[16px] font-semibold text-[#171513] dark:text-[#F2EEE7]">Mobile App Engineering</h3>
+                            <p class="sm:col-span-7 text-[14.5px] leading-[1.65] text-[#5E5850] dark:text-[#9C958B]">
+                                Cross-platform iOS and Android apps built with Flutter and React Native — focused on smooth navigation, offline caching, and clean state management.
+                            </p>
                         </div>
-
-                        <!-- Right Column: Education & Certifications (lg:col-span-5) -->
-                        <div class="lg:col-span-5 flex flex-col space-y-6">
-                            
-                            <!-- Education Header -->
-                            <div class="flex items-center gap-3 pb-3 border-b border-black/10 dark:border-white/10">
-                                <div class="w-9 h-9 rounded-xl bg-[#c5a059]/15 border border-[#c5a059]/30 flex items-center justify-center text-[#c5a059]">
-                                    <i data-lucide="graduation-cap" class="w-4 h-4"></i>
-                                </div>
-                                <div>
-                                    <h3 class="text-lg font-bold text-gray-900 dark:text-white font-display tracking-wide">Education</h3>
-                                    <span class="text-xs font-mono text-gray-500 dark:text-gray-400 uppercase tracking-wider">Academic Foundation</span>
-                                </div>
-                            </div>
-
-                            <!-- Degree Card -->
-                            <div class="group rounded-2xl sm:rounded-3xl bg-[#f9f8f5] dark:bg-[#141514] border border-black/[0.08] dark:border-white/10 hover:border-[#a37c30]/50 dark:hover:border-[#c5a059]/40 p-6 sm:p-7 transition-all duration-300 hover:shadow-lg">
-                                <div class="flex items-center justify-between gap-2 mb-3">
-                                    <span class="px-3 py-1 rounded-full bg-[#c5a059]/15 border border-[#c5a059]/40 text-xs font-mono text-[#a37c30] dark:text-[#c5a059] font-medium tracking-wider">
-                                        2022 – 2026
-                                    </span>
-                                    <span class="text-xs text-gray-500 dark:text-gray-400 font-mono flex items-center gap-1">
-                                        <i data-lucide="map-pin" class="w-3 h-3 text-[#c5a059]"></i>
-                                        <span>Hyderabad, India</span>
-                                    </span>
-                                </div>
-
-                                <h4 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white font-display group-hover:text-[#a37c30] dark:group-hover:text-[#c5a059] transition-colors mb-1">
-                                    Bachelor of Technology (B. Tech)
-                                </h4>
-                                <p class="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-4">CMR Engineering College</p>
-                                
-                                <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
-                                    Comprehensive engineering curriculum focusing on full-stack web and mobile application systems, software engineering methodologies, data structures, and algorithms.
-                                </p>
-
-                                <div class="flex flex-wrap gap-2 pt-3 border-t border-black/5 dark:border-white/5">
-                                    <span class="px-2.5 py-1 rounded-lg bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[11px] font-mono text-gray-700 dark:text-gray-300">Computer Science &amp; Engineering</span>
-                                    <span class="px-2.5 py-1 rounded-lg bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[11px] font-mono text-gray-700 dark:text-gray-300">Software Architecture</span>
-                                </div>
-                            </div>
-
-                            <!-- Certifications Card -->
-                            <div class="rounded-2xl sm:rounded-3xl bg-[#f9f8f5] dark:bg-[#141514] border border-black/[0.08] dark:border-white/10 p-6 sm:p-7">
-                                <div class="flex items-center gap-2 mb-4">
-                                    <i data-lucide="award" class="w-4 h-4 text-[#c5a059]"></i>
-                                    <h4 class="text-sm font-bold uppercase tracking-wider text-gray-900 dark:text-white font-mono">Certifications &amp; Training</h4>
-                                </div>
-
-                                <div class="space-y-3 text-xs sm:text-[13px]">
-                                    <div class="flex items-start gap-2.5 p-3 rounded-xl bg-white dark:bg-white/[0.03] border border-black/5 dark:border-white/5 shadow-sm">
-                                        <i data-lucide="check-circle-2" class="w-4 h-4 text-[#c5a059] shrink-0 mt-0.5"></i>
-                                        <div>
-                                            <p class="font-semibold text-gray-800 dark:text-gray-200">AI Tools and ChatGPT Workshop</p>
-                                            <p class="text-gray-500 dark:text-gray-400 text-[11px]">Be10x Certification</p>
-                                        </div>
-                                    </div>
-                                    <div class="flex items-start gap-2.5 p-3 rounded-xl bg-white dark:bg-white/[0.03] border border-black/5 dark:border-white/5 shadow-sm">
-                                        <i data-lucide="check-circle-2" class="w-4 h-4 text-[#c5a059] shrink-0 mt-0.5"></i>
-                                        <div>
-                                            <p class="font-semibold text-gray-800 dark:text-gray-200">Employability Skills – JobReady</p>
-                                            <p class="text-gray-500 dark:text-gray-400 text-[11px]">Wadhwani Foundation</p>
-                                        </div>
-                                    </div>
-                                    <div class="flex items-start gap-2.5 p-3 rounded-xl bg-white dark:bg-white/[0.03] border border-black/5 dark:border-white/5 shadow-sm">
-                                        <i data-lucide="check-circle-2" class="w-4 h-4 text-[#c5a059] shrink-0 mt-0.5"></i>
-                                        <div>
-                                            <p class="font-semibold text-gray-800 dark:text-gray-200">Spoken Tutorial – C++, HTML, JavaScript, GitHub</p>
-                                            <p class="text-gray-500 dark:text-gray-400 text-[11px]">IIT Bombay Spoken Tutorial</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
+                        <div class="py-6 sm:py-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline">
+                            <span class="sm:col-span-1 font-mono text-[11px] text-[#A63A2B] dark:text-[#DF6B52]">02</span>
+                            <h3 class="sm:col-span-4 text-[16px] font-semibold text-[#171513] dark:text-[#F2EEE7]">Frontend Development</h3>
+                            <p class="sm:col-span-7 text-[14.5px] leading-[1.65] text-[#5E5850] dark:text-[#9C958B]">
+                                Fast, responsive web applications with React, Next.js, TypeScript, Tailwind CSS, and purposeful motion where it actually aids clarity.
+                            </p>
                         </div>
+                        <div class="py-6 sm:py-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline">
+                            <span class="sm:col-span-1 font-mono text-[11px] text-[#A63A2B] dark:text-[#DF6B52]">03</span>
+                            <h3 class="sm:col-span-4 text-[16px] font-semibold text-[#171513] dark:text-[#F2EEE7]">Backend &amp; Data Systems</h3>
+                            <p class="sm:col-span-7 text-[14.5px] leading-[1.65] text-[#5E5850] dark:text-[#9C958B]">
+                                Server-side APIs, authentication flows, and database design using Node.js, Express, Supabase, Firebase, and MongoDB.
+                            </p>
+                        </div>
+                        <div class="py-6 sm:py-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline">
+                            <span class="sm:col-span-1 font-mono text-[11px] text-[#A63A2B] dark:text-[#DF6B52]">04</span>
+                            <h3 class="sm:col-span-4 text-[16px] font-semibold text-[#171513] dark:text-[#F2EEE7]">Integrations &amp; Debugging</h3>
+                            <p class="sm:col-span-7 text-[14.5px] leading-[1.65] text-[#5E5850] dark:text-[#9C958B]">
+                                Connecting third-party APIs, payment gateways, and AI endpoints — plus tracking down tricky edge cases and keeping releases stable.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
+        <!-- ==================== TECHNICAL TOOLKIT (NO FAKE PERCENTAGE BARS) ==================== -->
+        <section id="skills" class="py-20 sm:py-24 px-5 sm:px-8 lg:px-12 border-t border-[#171513]/12 dark:border-[#F2EEE7]/12 bg-[#ECE8DF]/55 dark:bg-[#161513]">
+            <div class="max-w-[1280px] mx-auto">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 sm:mb-14">
+                    <div>
+                        <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-[#A63A2B] dark:text-[#DF6B52] mb-3">03 / Toolkit</p>
+                        <h2 class="font-serif text-4xl sm:text-5xl leading-[1.04] tracking-[-0.02em] text-[#171513] dark:text-[#F2EEE7]">
+                            Technologies I work with
+                        </h2>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-14 reveal-item">
+                    <!-- Column 1 -->
+                    <div>
+                        <h3 class="font-mono text-[11px] uppercase tracking-[0.12em] text-[#5E5850] dark:text-[#9C958B] pb-3 border-b border-[#171513]/15 dark:border-[#F2EEE7]/15 mb-1">
+                            Frontend &amp; Mobile
+                        </h3>
+                        <ul class="divide-y divide-[#171513]/10 dark:divide-[#F2EEE7]/10 text-[15px]">
+                            <li class="py-3 flex items-center justify-between"><span>React.js &amp; Next.js</span><span class="font-mono text-[11px] text-[#5E5850] dark:text-[#9C958B]">Web</span></li>
+                            <li class="py-3 flex items-center justify-between"><span>React Native &amp; Expo</span><span class="font-mono text-[11px] text-[#5E5850] dark:text-[#9C958B]">Mobile</span></li>
+                            <li class="py-3 flex items-center justify-between"><span>Flutter &amp; Dart</span><span class="font-mono text-[11px] text-[#5E5850] dark:text-[#9C958B]">Mobile</span></li>
+                            <li class="py-3 flex items-center justify-between"><span>JavaScript, TypeScript, HTML &amp; CSS</span><span class="font-mono text-[11px] text-[#5E5850] dark:text-[#9C958B]">Core</span></li>
+                            <li class="py-3 flex items-center justify-between"><span>Tailwind CSS &amp; GSAP</span><span class="font-mono text-[11px] text-[#5E5850] dark:text-[#9C958B]">UI</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Column 2 -->
+                    <div>
+                        <h3 class="font-mono text-[11px] uppercase tracking-[0.12em] text-[#5E5850] dark:text-[#9C958B] pb-3 border-b border-[#171513]/15 dark:border-[#F2EEE7]/15 mb-1">
+                            Backend &amp; Data
+                        </h3>
+                        <ul class="divide-y divide-[#171513]/10 dark:divide-[#F2EEE7]/10 text-[15px]">
+                            <li class="py-3 flex items-center justify-between"><span>Node.js &amp; Express.js</span><span class="font-mono text-[11px] text-[#5E5850] dark:text-[#9C958B]">Runtime</span></li>
+                            <li class="py-3 flex items-center justify-between"><span>Supabase &amp; Firebase</span><span class="font-mono text-[11px] text-[#5E5850] dark:text-[#9C958B]">BaaS</span></li>
+                            <li class="py-3 flex items-center justify-between"><span>MongoDB</span><span class="font-mono text-[11px] text-[#5E5850] dark:text-[#9C958B]">Database</span></li>
+                            <li class="py-3 flex items-center justify-between"><span>REST API Integration</span><span class="font-mono text-[11px] text-[#5E5850] dark:text-[#9C958B]">Services</span></li>
+                            <li class="py-3 flex items-center justify-between"><span>Auth &amp; Authorization</span><span class="font-mono text-[11px] text-[#5E5850] dark:text-[#9C958B]">Security</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Column 3 -->
+                    <div>
+                        <h3 class="font-mono text-[11px] uppercase tracking-[0.12em] text-[#5E5850] dark:text-[#9C958B] pb-3 border-b border-[#171513]/15 dark:border-[#F2EEE7]/15 mb-1">
+                            Tools &amp; Workflow
+                        </h3>
+                        <ul class="divide-y divide-[#171513]/10 dark:divide-[#F2EEE7]/10 text-[15px]">
+                            <li class="py-3 flex items-center justify-between"><span>Git &amp; GitHub</span><span class="font-mono text-[11px] text-[#5E5850] dark:text-[#9C958B]">Version ctrl</span></li>
+                            <li class="py-3 flex items-center justify-between"><span>Android Studio &amp; Xcode</span><span class="font-mono text-[11px] text-[#5E5850] dark:text-[#9C958B]">Native</span></li>
+                            <li class="py-3 flex items-center justify-between"><span>Postman</span><span class="font-mono text-[11px] text-[#5E5850] dark:text-[#9C958B]">API test</span></li>
+                            <li class="py-3 flex items-center justify-between"><span>Figma</span><span class="font-mono text-[11px] text-[#5E5850] dark:text-[#9C958B]">Design</span></li>
+                            <li class="py-3 flex items-center justify-between"><span>VS Code, Vite, npm &amp; pnpm</span><span class="font-mono text-[11px] text-[#5E5850] dark:text-[#9C958B]">Tooling</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== EXPERIENCE & EDUCATION ==================== -->
+        <section id="qualifications" class="py-20 sm:py-24 lg:py-28 px-5 sm:px-8 lg:px-12 border-t border-[#171513]/12 dark:border-[#F2EEE7]/12">
+            <div class="max-w-[1280px] mx-auto">
+                <div class="mb-12 sm:mb-14">
+                    <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-[#A63A2B] dark:text-[#DF6B52] mb-3">04 / Background</p>
+                    <h2 class="font-serif text-4xl sm:text-5xl leading-[1.04] tracking-[-0.02em] text-[#171513] dark:text-[#F2EEE7]">
+                        Experience &amp; <span class="italic">education</span>
+                    </h2>
+                </div>
+
+                <!-- Work Experience Ledger -->
+                <div class="border-t border-[#171513]/15 dark:border-[#F2EEE7]/15 divide-y divide-[#171513]/12 dark:divide-[#F2EEE7]/12 reveal-item">
+                    <!-- SUAS -->
+                    <div class="py-8 sm:py-10 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8">
+                        <div class="md:col-span-3 font-mono text-xs uppercase tracking-[0.08em] text-[#5E5850] dark:text-[#9C958B]">
+                            <p class="text-[#171513] dark:text-[#F2EEE7]">Jun 2026 — Oct 2026</p>
+                            <p class="mt-1">Internship · Completed</p>
+                        </div>
+                        <div class="md:col-span-9">
+                            <h3 class="text-xl sm:text-2xl font-semibold tracking-[-0.015em] text-[#171513] dark:text-[#F2EEE7]">Full Stack Intern</h3>
+                            <p class="text-sm font-medium text-[#A63A2B] dark:text-[#DF6B52] mt-0.5 mb-4">SUAS Enterprise Pvt. Ltd.</p>
+                            <ul class="space-y-2 text-[14.5px] leading-[1.68] text-[#5E5850] dark:text-[#9C958B] max-w-[64ch]">
+                                <li>— Developed a full-stack platform for societies and communities using React Native, Expo, Node.js, and Supabase.</li>
+                                <li>— Built responsive mobile and web (PWA) interfaces, integrated REST APIs, and collaborated through Git &amp; GitHub.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Braincell -->
+                    <div class="py-8 sm:py-10 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8">
+                        <div class="md:col-span-3 font-mono text-xs uppercase tracking-[0.08em] text-[#5E5850] dark:text-[#9C958B]">
+                            <p class="text-[#171513] dark:text-[#F2EEE7]">Nov 2025 — Dec 2025</p>
+                            <p class="mt-1">Internship · Completed</p>
+                        </div>
+                        <div class="md:col-span-9">
+                            <h3 class="text-xl sm:text-2xl font-semibold tracking-[-0.015em] text-[#171513] dark:text-[#F2EEE7]">Flutter Development Intern</h3>
+                            <p class="text-sm font-medium text-[#A63A2B] dark:text-[#DF6B52] mt-0.5 mb-4">Braincell Infotech Pvt. Ltd.</p>
+                            <ul class="space-y-2 text-[14.5px] leading-[1.68] text-[#5E5850] dark:text-[#9C958B] max-w-[64ch]">
+                                <li>— Built cross-platform mobile screens with Flutter and Dart, applying clean architecture and REST API integrations.</li>
+                                <li>— Worked with the engineering team on Git &amp; GitHub to debug, test, and tune runtime performance.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Education -->
+                    <div class="py-8 sm:py-10 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8">
+                        <div class="md:col-span-3 font-mono text-xs uppercase tracking-[0.08em] text-[#5E5850] dark:text-[#9C958B]">
+                            <p class="text-[#171513] dark:text-[#F2EEE7]">2022 — 2026</p>
+                            <p class="mt-1">Hyderabad, India</p>
+                        </div>
+                        <div class="md:col-span-9">
+                            <h3 class="text-xl sm:text-2xl font-semibold tracking-[-0.015em] text-[#171513] dark:text-[#F2EEE7]">Bachelor of Technology (B.Tech)</h3>
+                            <p class="text-sm font-medium text-[#A63A2B] dark:text-[#DF6B52] mt-0.5 mb-4">CMR Engineering College · Computer Science &amp; Engineering</p>
+                            <p class="text-[14.5px] leading-[1.68] text-[#5E5850] dark:text-[#9C958B] max-w-[64ch]">
+                                Coursework covering software architecture, data structures, algorithms, and full-stack web and mobile systems.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Certifications -->
+                    <div class="py-8 sm:py-10 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8">
+                        <div class="md:col-span-3 font-mono text-xs uppercase tracking-[0.08em] text-[#5E5850] dark:text-[#9C958B]">
+                            <p class="text-[#171513] dark:text-[#F2EEE7]">Certifications</p>
+                            <p class="mt-1">Training &amp; Workshops</p>
+                        </div>
+                        <div class="md:col-span-9">
+                            <ul class="space-y-3 text-[14.5px]">
+                                <li class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+                                    <span class="font-medium text-[#171513] dark:text-[#F2EEE7]">AI Tools and ChatGPT Workshop</span>
+                                    <span class="font-mono text-[11px] text-[#5E5850] dark:text-[#9C958B]">Be10x</span>
+                                </li>
+                                <li class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+                                    <span class="font-medium text-[#171513] dark:text-[#F2EEE7]">Employability Skills — JobReady</span>
+                                    <span class="font-mono text-[11px] text-[#5E5850] dark:text-[#9C958B]">Wadhwani Foundation</span>
+                                </li>
+                                <li class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+                                    <span class="font-medium text-[#171513] dark:text-[#F2EEE7]">Spoken Tutorial — C++, HTML, JavaScript, GitHub</span>
+                                    <span class="font-mono text-[11px] text-[#5E5850] dark:text-[#9C958B]">IIT Bombay</span>
+                                </li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- ==================== CONTACT SECTION ==================== -->
-        <section id="contact" class="w-full py-16 sm:py-20 md:py-28 px-3 sm:px-6 md:px-8 relative overflow-hidden">
-            <div class="relative max-w-5xl mx-auto z-10">
-                <!-- Floating Glassmorphic Master Contact Card -->
-                <div class="contact-master-card relative rounded-[32px] sm:rounded-[44px] md:rounded-[52px] bg-white/75 dark:bg-[#121312]/85 backdrop-blur-2xl border border-white/80 dark:border-white/10 shadow-[0_30px_90px_-20px_rgba(0,0,0,0.18)] p-5 sm:p-10 md:p-14 lg:p-16 text-center transition-all duration-500">
-                    
-                    <!-- VIEW 1: HERO CTA VIEW (Exact match to reference mockup) -->
-                    <div id="contact-cta-view" class="transition-all duration-500 ease-out">
-                        <!-- Top Status Badge -->
-                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white dark:bg-neutral-800 border border-gray-100 dark:border-neutral-700/80 shadow-[0_2px_8px_rgba(0,0,0,0.04)] text-xs font-semibold text-gray-700 dark:text-gray-200 mb-8 sm:mb-10 hover:scale-105 transition-transform duration-300">
-                            <span class="w-2 h-2 rounded-full bg-[#10b981] animate-pulse"></span>
-                            <span>Available for New Project</span>
-                        </div>
+        <section id="contact" class="py-20 sm:py-24 lg:py-32 px-5 sm:px-8 lg:px-12 border-t border-[#171513]/12 dark:border-[#F2EEE7]/12 bg-[#ECE8DF]/55 dark:bg-[#161513]">
+            <div class="max-w-[1280px] mx-auto">
+                <!-- VIEW 1: Editorial CTA -->
+                <div id="contact-cta-view" class="transition-all duration-300 ease-out reveal-item">
+                    <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-[#A63A2B] dark:text-[#DF6B52] mb-5">05 / Contact</p>
+                    <h2 class="font-serif text-[clamp(2.6rem,6vw,5.25rem)] leading-[0.98] tracking-[-0.025em] text-[#171513] dark:text-[#F2EEE7] max-w-[16ch] mb-8">
+                        Let's build something <span class="italic text-[#A63A2B] dark:text-[#DF6B52]">worth shipping.</span>
+                    </h2>
+                    <p class="text-[15px] sm:text-[17px] leading-[1.68] text-[#5E5850] dark:text-[#9C958B] max-w-[50ch] mb-10">
+                        Whether you're hiring for a full-time role, need a developer on a product build, or just want to talk through an idea, feel free to write.
+                    </p>
 
-                        <!-- Big Display Headline -->
-                        <h2 class="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-gray-900 dark:text-white font-display leading-[1.05] mb-5 sm:mb-6">
-                            Have an Idea? Let's Build Something Together.
-                        </h2>
-
-                        <!-- Subtitle / Paragraph -->
-                        <p class="text-sm sm:text-base md:text-lg text-gray-600 dark:text-gray-300 font-normal leading-relaxed max-w-2xl mx-auto mb-8 sm:mb-10">
-                            Have a project in mind, need a developer, or simply want to discuss an idea? I'd love to hear from you. Share your thoughts, and let's explore how we can bring them to life.
-                        </p>
-
-                        <!-- Center "Contact Me" Pill Button -->
-                        <div class="flex justify-center mb-12 sm:mb-16">
-                            <button id="open-contact-form-btn" type="button" class="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-[#171717] hover:bg-black dark:bg-[#c5a059] dark:hover:bg-[#dfba73] text-white dark:text-black text-sm sm:text-base font-semibold shadow-[0_15px_35px_-5px_rgba(0,0,0,0.3)] dark:shadow-[0_10px_30px_-5px_rgba(197,160,89,0.35)] hover:shadow-[0_20px_40px_-5px_rgba(0,0,0,0.4)] dark:hover:shadow-[0_14px_36px_-5px_rgba(197,160,89,0.45)] hover:scale-105 active:scale-95 transition-all duration-300 group cursor-pointer">
-                                <span>Contact Me</span>
-                                <svg class="w-4 h-4 stroke-current transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                    <line x1="7" y1="17" x2="17" y2="7"></line>
-                                    <polyline points="7 7 17 7 17 17"></polyline>
-                                </svg>
-                            </button>
-                        </div>
-
-                        <!-- Bottom Social / Profile Pills Row -->
-                        <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5 pt-6 sm:pt-8 border-t border-gray-200/50 dark:border-white/5">
-                            <!-- Profile Pill (Dark) -->
-                            <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#171717] text-white text-xs sm:text-sm font-semibold shadow-md">
-                                <img src="assets/images/profile.jpg" alt="Deven Rajput" loading="lazy" decoding="async" class="w-5 h-5 rounded-full object-cover border border-white/20">
-                                <span>Deven Rajput</span>
-                            </div>
-
-                            <!-- GitHub Pill -->
-                            <a href="https://github.com/bossdevhere" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white dark:bg-neutral-800 text-gray-800 dark:text-gray-200 border border-gray-100 dark:border-neutral-700 hover:border-gray-300 dark:hover:border-neutral-600 text-xs sm:text-sm font-medium hover:scale-105 transition-all shadow-sm group">
-                                <svg class="w-4 h-4 fill-current group-hover:scale-110 transition-transform" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                                <span>GitHub</span>
-                            </a>
-
-                            <!-- Instagram Pill -->
-                            <a href="https://www.instagram.com/hey.im.dev/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white dark:bg-neutral-800 text-gray-800 dark:text-gray-200 border border-gray-100 dark:border-neutral-700 hover:border-gray-300 dark:hover:border-neutral-600 text-xs sm:text-sm font-medium hover:scale-105 transition-all shadow-sm group">
-                                <svg class="w-4 h-4 fill-current text-[#e1306c] group-hover:scale-110 transition-transform" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                                <span>Instagram</span>
-                            </a>
-
-                            <!-- LinkedIn Pill -->
-                            <a href="https://www.linkedin.com/in/devenrajput/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white dark:bg-neutral-800 text-gray-800 dark:text-gray-200 border border-gray-100 dark:border-neutral-700 hover:border-gray-300 dark:hover:border-neutral-600 text-xs sm:text-sm font-medium hover:scale-105 transition-all shadow-sm group">
-                                <svg class="w-4 h-4 fill-current text-[#0a66c2] group-hover:scale-110 transition-transform" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-                                <span>LinkedIn</span>
-                            </a>
-
-                            <!-- Email Pill -->
-                            <a href="mailto:devenrajput30209@gmail.com" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white dark:bg-neutral-800 text-gray-800 dark:text-gray-200 border border-gray-100 dark:border-neutral-700 hover:border-gray-300 dark:hover:border-neutral-600 text-xs sm:text-sm font-medium hover:scale-105 transition-all shadow-sm group">
-                                <svg class="w-4 h-4 stroke-current group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                                <span>Email</span>
-                            </a>
-                        </div>
+                    <div class="flex flex-wrap items-center gap-5 sm:gap-7 mb-14">
+                        <button id="open-contact-form-btn" type="button" class="inline-flex items-center gap-2 px-7 py-3.5 bg-[#171513] dark:bg-[#F2EEE7] text-[#F5F2EC] dark:text-[#11100F] hover:bg-[#A63A2B] dark:hover:bg-[#DF6B52] text-sm font-medium rounded-sm transition-colors cursor-pointer">
+                            <span>Write a message</span>
+                            <span aria-hidden="true">↗</span>
+                        </button>
+                        <a href="mailto:devenrajput30209@gmail.com" class="font-mono text-sm text-[#171513] dark:text-[#F2EEE7] border-b border-[#171513]/30 dark:border-[#F2EEE7]/30 hover:border-[#A63A2B] dark:hover:border-[#DF6B52] hover:text-[#A63A2B] dark:hover:text-[#DF6B52] pb-1 transition-colors">
+                            devenrajput30209@gmail.com
+                        </a>
                     </div>
 
-                    <!-- VIEW 2: INTERACTIVE PROJECT FORM VIEW (Revealed when "Contact Me" clicked) -->
-                    <div id="contact-form-view" class="hidden opacity-0 scale-95 transition-all duration-500 ease-out text-left max-w-xl mx-auto">
-                        <!-- Form Header with Back/Close Button -->
-                        <div class="flex items-center justify-between gap-4 mb-6 pb-4 border-b border-gray-200/60 dark:border-white/10">
-                            <div>
-                                <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white font-display">
-                                    Tell Me About Your Project
-                                </h3>
-                                <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1">
-                                    Share your ideas, goals, or questions. I'll get back to you within 24 hours.
-                                </p>
-                            </div>
-                            <button id="close-contact-form-btn" type="button" class="p-2 sm:px-3 sm:py-1.5 rounded-full bg-gray-100 dark:bg-neutral-800 hover:bg-gray-200 dark:hover:bg-neutral-700 text-gray-700 dark:text-gray-300 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer" title="Back to overview">
-                                <svg class="w-4 h-4 stroke-current" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                                <span class="hidden sm:inline">Back</span>
-                            </button>
+                    <div class="pt-8 border-t border-[#171513]/12 dark:border-[#F2EEE7]/12 flex flex-wrap items-center gap-x-8 gap-y-4">
+                        <div class="inline-flex items-center gap-3">
+                            <img src="assets/images/profile.jpg" alt="Deven Rajput" loading="lazy" decoding="async" class="w-8 h-8 rounded-full object-cover border border-[#171513]/15 dark:border-[#F2EEE7]/15">
+                            <span class="text-sm font-medium text-[#171513] dark:text-[#F2EEE7]">Deven Rajput</span>
                         </div>
+                        <a href="https://github.com/bossdevhere" target="_blank" rel="noopener noreferrer" class="text-sm text-[#5E5850] dark:text-[#9C958B] hover:text-[#171513] dark:hover:text-[#F2EEE7] transition-colors">GitHub ↗</a>
+                        <a href="https://www.linkedin.com/in/devenrajput/" target="_blank" rel="noopener noreferrer" class="text-sm text-[#5E5850] dark:text-[#9C958B] hover:text-[#171513] dark:hover:text-[#F2EEE7] transition-colors">LinkedIn ↗</a>
+                        <a href="https://www.instagram.com/hey.im.dev/" target="_blank" rel="noopener noreferrer" class="text-sm text-[#5E5850] dark:text-[#9C958B] hover:text-[#171513] dark:hover:text-[#F2EEE7] transition-colors">Instagram ↗</a>
+                    </div>
+                </div>
 
-                        <!-- Form Fields -->
-                        <form id="project-contact-form" action="https://formsubmit.co/devenrajput30209@gmail.com" method="POST" class="space-y-4">
-                            <!-- FormSubmit Configuration -->
-                            <input type="hidden" name="_subject" value="New Project Inquiry - Deven Rajput Portfolio">
-                            <input type="hidden" name="_captcha" value="false">
-                            <input type="hidden" name="_template" value="table">
-                            <input type="text" name="_honey" style="display:none">
-
-                            <div>
-                                <label for="form-name" class="block text-xs font-semibold uppercase tracking-wider text-gray-600 dark:text-gray-400 mb-1.5">Your Name</label>
-                                <input type="text" id="form-name" name="name" required placeholder="Your name" class="w-full px-5 py-3.5 rounded-2xl bg-white/90 dark:bg-neutral-900/90 border border-gray-200 dark:border-neutral-700 text-gray-900 dark:text-white placeholder-gray-400 text-sm focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white transition-all shadow-sm">
-                            </div>
-
-                            <div>
-                                <label for="form-email" class="block text-xs font-semibold uppercase tracking-wider text-gray-600 dark:text-gray-400 mb-1.5">Your Email</label>
-                                <input type="email" id="form-email" name="email" required placeholder="Your email" class="w-full px-5 py-3.5 rounded-2xl bg-white/90 dark:bg-neutral-900/90 border border-gray-200 dark:border-neutral-700 text-gray-900 dark:text-white placeholder-gray-400 text-sm focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white transition-all shadow-sm">
-                            </div>
-
-                            <div>
-                                <label for="form-message" class="block text-xs font-semibold uppercase tracking-wider text-gray-600 dark:text-gray-400 mb-1.5">Describe your project, ideas, or questions...</label>
-                                <textarea id="form-message" name="message" rows="4" required placeholder="Describe your project, ideas, or questions..." class="w-full px-5 py-3.5 rounded-2xl bg-white/90 dark:bg-neutral-900/90 border border-gray-200 dark:border-neutral-700 text-gray-900 dark:text-white placeholder-gray-400 text-sm focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white transition-all shadow-sm resize-none"></textarea>
-                            </div>
-
-                            <div class="pt-2">
-                                <button type="submit" id="form-submit-btn" class="w-full py-4 rounded-full bg-[#171717] hover:bg-black dark:bg-[#c5a059] dark:hover:bg-[#dfba73] text-white dark:text-black text-sm sm:text-base font-semibold shadow-xl dark:shadow-[0_10px_30px_-5px_rgba(197,160,89,0.3)] hover:scale-[1.01] active:scale-[0.99] transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer">
-                                    <span>Send Message</span>
-                                    <svg class="w-4 h-4 stroke-current" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                        <line x1="22" y1="2" x2="11" y2="13"></line>
-                                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-                                    </svg>
-                                </button>
-                            </div>
-
-                            <!-- Direct Email Alternative -->
-                            <p class="text-center text-xs text-gray-500 dark:text-gray-400 pt-1">
-                                Or reach out directly at <a href="mailto:devenrajput30209@gmail.com" class="text-gray-900 dark:text-white underline hover:text-[#a37c30] dark:hover:text-[#c5a059] transition-colors font-medium">devenrajput30209@gmail.com</a>
-                            </p>
-
-                            <!-- Success / Feedback Message -->
-                            <div id="form-feedback" class="hidden p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-sm text-center font-medium leading-relaxed">
-                                ✨ Thank you! Your message has been sent successfully. I'll get back to you soon.
-                            </div>
-                        </form>
+                <!-- VIEW 2: Clean Editorial Contact Form -->
+                <div id="contact-form-view" class="hidden opacity-0 translate-y-3 transition-all duration-300 ease-out max-w-2xl">
+                    <div class="flex items-start justify-between gap-4 mb-10 pb-6 border-b border-[#171513]/15 dark:border-[#F2EEE7]/15">
+                        <div>
+                            <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-[#A63A2B] dark:text-[#DF6B52] mb-2">05 / Send a Note</p>
+                            <h3 class="font-serif text-3xl sm:text-4xl text-[#171513] dark:text-[#F2EEE7]">Tell me about your project</h3>
+                        </div>
+                        <button id="close-contact-form-btn" type="button" class="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.08em] text-[#5E5850] dark:text-[#9C958B] hover:text-[#171513] dark:hover:text-[#F2EEE7] pt-1 cursor-pointer">
+                            <span>← Back</span>
+                        </button>
                     </div>
 
+                    <form id="project-contact-form" action="https://formsubmit.co/devenrajput30209@gmail.com" method="POST" class="space-y-7">
+                        <input type="hidden" name="_subject" value="New Project Inquiry - Deven Rajput Portfolio">
+                        <input type="hidden" name="_captcha" value="false">
+                        <input type="hidden" name="_template" value="table">
+                        <input type="text" name="_honey" style="display:none">
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-7">
+                            <div>
+                                <label for="form-name" class="block font-mono text-[11px] uppercase tracking-[0.1em] text-[#5E5850] dark:text-[#9C958B] mb-2">Name</label>
+                                <input type="text" id="form-name" name="name" required placeholder="Your name" class="editorial-input">
+                            </div>
+                            <div>
+                                <label for="form-email" class="block font-mono text-[11px] uppercase tracking-[0.1em] text-[#5E5850] dark:text-[#9C958B] mb-2">Email</label>
+                                <input type="email" id="form-email" name="email" required placeholder="you@example.com" class="editorial-input">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="form-message" class="block font-mono text-[11px] uppercase tracking-[0.1em] text-[#5E5850] dark:text-[#9C958B] mb-2">Message</label>
+                            <textarea id="form-message" name="message" rows="4" required placeholder="A few lines about the role, project, or timeline..." class="editorial-input resize-none"></textarea>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-6 pt-2">
+                            <button type="submit" id="form-submit-btn" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-[#171513] dark:bg-[#F2EEE7] text-[#F5F2EC] dark:text-[#11100F] hover:bg-[#A63A2B] dark:hover:bg-[#DF6B52] text-sm font-medium rounded-sm transition-colors cursor-pointer">
+                                <span>Send message</span>
+                                <span aria-hidden="true">↗</span>
+                            </button>
+                            <span class="text-xs text-[#5E5850] dark:text-[#9C958B]">
+                                Or email <a href="mailto:devenrajput30209@gmail.com" class="underline hover:text-[#A63A2B] dark:hover:text-[#DF6B52]">devenrajput30209@gmail.com</a>
+                            </span>
+                        </div>
+
+                        <div id="form-feedback" class="hidden p-4 border text-sm leading-relaxed rounded-sm"></div>
+                    </form>
                 </div>
             </div>
         </section>
     </main>
 
     <!-- ==================== FOOTER ==================== -->
-    <footer class="relative z-[1] py-12 border-t border-gray-200/50 dark:border-white/5 bg-white/60 dark:bg-[#080808]/80 backdrop-blur-md">
-        <div class="max-w-[1360px] mx-auto px-6 text-center text-gray-500 dark:text-gray-400">
-            <div class="flex items-center justify-center gap-3 mb-2">
-                <img src="assets/images/logo.png" alt="Deven Rajput Logo" loading="lazy" decoding="async" class="w-9 h-9 rounded-full bg-black p-1.5">
-                <span class="text-xl font-bold text-gray-900 dark:text-white font-display">Deven Rajput</span>
-            </div>
-            <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 font-medium">Building applications. Exploring ideas. Creating impact.</p>
-            <ul class="flex flex-wrap justify-center gap-x-6 gap-y-2 my-6 text-sm font-medium">
-                <li><a href="#home" class="hover:text-black dark:hover:text-white transition-colors">Home</a></li>
-                <li><a href="#about" class="hover:text-black dark:hover:text-white transition-colors">About</a></li>
-                <li><a href="#skills" class="hover:text-black dark:hover:text-white transition-colors">Skills</a></li>
-                <li><a href="#services" class="hover:text-black dark:hover:text-white transition-colors">Services</a></li>
-                <li><a href="#projects" class="hover:text-black dark:hover:text-white transition-colors">Projects</a></li>
-                <li><a href="#qualifications" class="hover:text-black dark:hover:text-white transition-colors">Experience</a></li>
-                <li><a href="#contact" class="hover:text-black dark:hover:text-white transition-colors">Contact</a></li>
+    <footer class="py-10 pb-20 sm:pb-10 px-5 sm:px-8 lg:px-12 border-t border-[#171513]/12 dark:border-[#F2EEE7]/12">
+        <div class="max-w-[1280px] mx-auto sm:pr-16 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-[13px] text-[#5E5850] dark:text-[#9C958B]">
+            <p>&copy; 2026 Deven Rajput</p>
+            <ul class="flex flex-wrap items-center gap-x-6 gap-y-2">
+                <li><a href="#home" class="hover:text-[#171513] dark:hover:text-[#F2EEE7] transition-colors">Home</a></li>
+                <li><a href="#projects" class="hover:text-[#171513] dark:hover:text-[#F2EEE7] transition-colors">Work</a></li>
+                <li><a href="#about" class="hover:text-[#171513] dark:hover:text-[#F2EEE7] transition-colors">About</a></li>
+                <li><a href="#skills" class="hover:text-[#171513] dark:hover:text-[#F2EEE7] transition-colors">Skills</a></li>
+                <li><a href="#qualifications" class="hover:text-[#171513] dark:hover:text-[#F2EEE7] transition-colors">Experience</a></li>
+                <li><a href="#contact" class="hover:text-[#171513] dark:hover:text-[#F2EEE7] transition-colors">Contact</a></li>
             </ul>
-            <p class="text-xs text-gray-400">&copy; 2026 Deven Rajput. All rights reserved.</p>
+            <a href="#home" class="font-mono text-[11px] uppercase tracking-[0.08em] hover:text-[#A63A2B] dark:hover:text-[#DF6B52] transition-colors">Back to top ↑</a>
         </div>
     </footer>
 
-    <!-- Scroll to Top button -->
-    <a href="#" id="scroll-up" class="fixed right-4 sm:right-6 -bottom-1/4 bg-[#c5a059] hover:bg-[#dfba73] text-black p-2.5 sm:p-3.5 rounded-full z-30 transition-all duration-300 hover:scale-110 active:scale-95 shadow-lg shadow-[#c5a059]/30 flex items-center justify-center" aria-label="Scroll to Top">
-        <i data-lucide="arrow-up" class="w-4 h-4 sm:w-5 sm:h-5 text-black stroke-[2.5]"></i>
+    <!-- Minimal Scroll to Top -->
+    <a href="#home" id="scroll-up" class="fixed right-5 sm:right-8 -bottom-16 w-10 h-10 bg-[#171513] dark:bg-[#F2EEE7] text-[#F5F2EC] dark:text-[#11100F] hover:bg-[#A63A2B] dark:hover:bg-[#DF6B52] rounded-full z-30 transition-all duration-300 flex items-center justify-center shadow-sm" aria-label="Scroll to Top">
+        <i data-lucide="arrow-up" class="w-4 h-4"></i>
     </a>
 
-    <!-- Custom JavaScript -->
-    <script src="assets/js/script.js"></script>
+    <script src="assets/js/script.js?v=2"></script>
 </body>
 </html>
